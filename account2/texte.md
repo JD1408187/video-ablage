@@ -37,4 +37,12 @@ Wer aus deiner Klasse hätte den größten Kopf? Markier ihn 😂
 Wie viele Scheine würdest du nehmen? 💸 Sei ehrlich 👇
 #indieserstadt #inthistown #roblox #storytime #animation
 
+**Folge E, Die Superkraft (`stadt_kraft.mp4`)**
+Warte bis zum Foto 😳 Welche Superkraft hättest du gern? 👇
+#indieserstadt #inthistown #superkraft #roblox #storytime
+
+**Folge F, Der Automat (`stadt_automat.mp4`)**
+Würdest du die 13 drücken? 🔴 Schau bis zum Schluss!
+#indieserstadt #inthistown #superkräfte #gruselgeschichte #storytime
+
 Alle: Hinweis "KI-generiert" einschalten. Lied in TikTok leise dazulegen.
