@@ -1,7 +1,7 @@
 import json,re,sys,difflib,numpy as np,soundfile as sf
 from faster_whisper import WhisperModel
 SR=44100;S=sys.argv[1];pick=dict(a.split(':') for a in sys.argv[2:]);L=json.load(open('v2/lines.json'));Z=json.load(open('p3/kz.json'));m=WhisperModel('small',compute_type='int8')
-norm=lambda s:re.sub(r'[^\wäöüß]','',s.lower());GAP={2:.1,3:.12,5:.22,6:.18,7:.12,8:.15,9:.22};ZA={'zwölf':'12','dreihundert':'300','null':'0'}
+norm=lambda s:re.sub(r'[^\wäöüß]','',s.lower());GAP={10:.2,11:.45,2:.1,3:.12,5:.22,6:.18,7:.12,8:.15,9:.22};ZA={'zwölf':'12','dreihundert':'300','null':'0'}
 SPEED=1.06;t=.03;V=[];st=[];W=[]
 for i,l in enumerate(L):
     a,sr=sf.read(f'v2/s{pick.get(str(i),S)}_{i:02d}.wav');f=sr*SPEED;a=np.interp(np.arange(int(len(a)*SR/f))*f/SR,np.arange(len(a)),a)
@@ -18,10 +18,10 @@ for i,l in enumerate(L):
     ts[0]=0.;kn=[(p,x) for p,x in enumerate(ts) if x is not None]+[(len(w),d)];ts=list(np.interp(range(len(w)),*zip(*kn)))
     for p,x in enumerate(w):W.append(dict(w=x.strip('.,:'),t=round(t+ts[p],3),e=round(t+(ts[p+1] if p+1<len(w) else d+.04),3)))
     st.append((t,n,ts));print(i,round(t,2),round(d,2),' '.join(x[0] for x in h));V.append((t,a));t+=d+GAP.get(i,.06)
-end=round(t+1.75,2);T=[]
+end=round(t+1.0,2);T=[]
 for i,k in Z:
     t0,n,ts=st[i];T.append(0 if i==k==0 else round(t0+(ts[n.index(k)] if k else 0)-.05,3))
-jump=round(st[10][0]+st[10][2][st[10][1].index('hochgegangen')]-T[-1],3);json.dump(dict(t=T,end=end,words=W,abo=[T[15]+.1,T[16]-.03],jump=jump),open('p3/kt.json','w'));print('ENDE',end,[float(round(x,1)) for x in np.diff(T+[end])],'jump',jump)
+weg=round(st[11][0]+st[11][2][st[11][1].index('weg')]-T[30],3);jump=round(st[10][0]+st[10][2][st[10][1].index('hochgegangen')]-T[27],3);json.dump(dict(t=T,end=end,words=W,abo=[T[15]+.1,T[16]-.03],jump=jump,weg=weg,teil2=T[32]+.05),open('p3/kt.json','w'));print('ENDE',end,[float(round(x,1)) for x in np.diff(T+[end])],'jump',jump)
 rng=np.random.default_rng(2);N=int(end*SR);mu=np.zeros(N+4*SR);fx=mu.copy();vo=mu.copy();tt=lambda d:np.arange(int(d*SR))/SR;hz=lambda q:440*2**((q-69)/12)
 def put(b,x,t,g=1):i=int(max(0,t)*SR);x=x[:len(b)-i];b[i:i+len(x)]+=x*g
 def pl(f,d=.5,k=9):x=tt(d);return (np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)*np.exp(-x*6)+.2*np.sin(8*np.pi*f*x)*np.exp(-x*14))*np.exp(-x*k)*np.minimum(1,x*600)
@@ -54,10 +54,11 @@ put(fx,bell(),T[4]+.5,.4);put(fx,pl(880,.25,14),T[5]+.35,.3);put(fx,bell(.8),T[6
 for r in np.arange(0,.7,.045):put(fx,pl(600+1200*r,.05,60),T[8]+r,.24)
 put(fx,boom(),T[8]+.65,1);put(fx,bell(1.2),T[8]+.65,.3);put(fx,pl(196,.5,9),T[9]+.1,.4);put(fx,bell(.75),T[11]+.3,.3);put(fx,pl(1400,.08,40),T[14],.3);put(fx,pl(784,.4,8)+pl(988,.4,8)+pl(1175,.4,8),T[15]+.15,.22);put(fx,pl(1568,.3,10),T[15]+1.1,.3)
 put(fx,boom(),T[20]+.45,1.1);x=tt(1.3);put(fx,sum(np.sin(2*np.pi*hz(n)*x) for n in(68,69,74,75))*np.exp(-x*2.2)*np.minimum(1,x*60),T[20]+.45,.15);put(fx,boom(),T[21],.8)
-put(fx,bell(1.1),J,.5);put(fx,boom(),J,1.1);put(fx,boom(),J+.75,1.4);x=tt(1.5);put(fx,sum(np.sin(2*np.pi*hz(n)*x*(1+.004*np.sin(35*x))) for n in(56,57,62,63,69,75,80))*np.exp(-x*1.6)*np.minimum(1,x*90),J+.75,.17)
+put(fx,bell(1.1),J,.5);put(fx,boom(),J,1.1)
+Q=T[30]+weg;put(fx,bell(.6),Q,.5);put(fx,boom(),Q,1.3);g=T[31]+.55;x=tt(1.6);put(fx,sum(np.sin(2*np.pi*hz(n)*x*(1+.004*np.sin(35*x))) for n in(56,57,62,63,69,75))*np.exp(-x*1.6)*np.minimum(1,x*90),g,.2);put(fx,boom(),g,1);put(fx,boom(),T[32],1.2)
 for a,s in V:put(vo,s,a)
 f=int(.05*SR)
 rms=lambda x:np.sqrt((x[abs(x)>.01]**2).mean())
-mu=mu/rms(mu[:N])*rms(vo)*10**(-19/20)
+mu[int((Q-.25)*SR):int((T[31]+.4)*SR)]*=.12;mu=mu/rms(mu[:N])*rms(vo)*10**(-19/20)
 for name,g in(('ak_ohne',0),('ak_musik',1)):
     o=(vo*1.3+mu*1.3*g+fx*.2)[:N];o[-f:]*=np.linspace(1,0,f);sf.write(f'p3/{name}.wav',o/abs(o).max()*.95,SR)
