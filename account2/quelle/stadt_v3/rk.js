@@ -1,0 +1,8 @@
+const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs');const [,,V,mode,a,b,fr]=process.argv;
+(async()=>{const br=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await br.newPage();p.on('pageerror',e=>{console.log('ERR',V,e.message,(e.stack||'').split('\n')[1]);process.exit(1)});
+fs.writeFileSync(`${__dirname}/k_${V}.html`,`<style>@font-face{font-family:L;src:url(li.ttf)}body{margin:0}</style><canvas id=o width=1080 height=1920></canvas><script>document.fonts.load('50px L').then(()=>{const s=document.createElement('script');s.src='b_${V}.js';document.body.append(s)})</script>`);
+await p.goto(`file://${__dirname}/k_${V}.html`);await p.waitForFunction(()=>window.draw,null,{timeout:60000});const T=JSON.parse(fs.readFileSync(`${__dirname}/kt_${V}.json`));await p.evaluate(T=>{KT=T},T);
+const f=t=>p.evaluate(t=>draw(t),t).then(d=>Buffer.from(d.split(',')[1],'base64'));
+if(mode=='prev'){for(let i=+a;i<+b&&i<T.t.length;i++){const e=T.t[i+1]??T.end;fs.writeFileSync(`${__dirname}/pv/${V}_${String(i).padStart(2,'0')}${fr?'_'+fr:''}.jpg`,await f(T.t[i]+(e-T.t[i])*(+fr||.7)))}}
+else{const A=+a,B=+b,t0=Date.now(),ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-threads','1',`${__dirname}/teile/${V}_${String(A).padStart(5,'0')}.mp4`],{stdio:['pipe','inherit','inherit']});for(let i=A;i<B;i++)if(!ff.stdin.write(await f(i/30)))await new Promise(r=>ff.stdin.once('drain',r));ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log(V,A,B,(Date.now()-t0)/1000|0,'s')}
+await br.close()})();

@@ -18,3 +18,23 @@ Pepsi verspricht einen Kampfjet. Und einer will ihn wirklich haben! ✈️ Hätt
 #wusstestdu #pepsi #wahregeschichte #gericht #fakten
 
 Beide Videos beim Hochladen als KI-generiert kennzeichnen.
+
+## Neue Folgen (heller Look, Regel in der ersten Sekunde sichtbar)
+
+**Folge A, Der Knopf (`stadt_knopf.mp4`)**
+Er war die ganze Zeit zu sehen 😳 Ab welcher Sekunde hast du ihn entdeckt? 👇
+#indieserstadt #inthistown #roblox #storytime #animation
+
+**Folge B, Punkt zwölf (`stadt_zwoelf.mp4`)**
+Der Mann mit Hut ist schon am Anfang im Bild 👀 Hast du ihn gesehen?
+#indieserstadt #inthistown #roblox #gruselgeschichte #storytime
+
+**Folge C, Der Kopf (`stadt_kopf.mp4`)**
+Wer aus deiner Klasse hätte den größten Kopf? Markier ihn 😂
+#indieserstadt #inthistown #roblox #storytime #schule
+
+**Folge D, Der Geldregen (`stadt_geld.mp4`)**
+Wie viele Scheine würdest du nehmen? 💸 Sei ehrlich 👇
+#indieserstadt #inthistown #roblox #storytime #animation
+
+Alle: Hinweis "KI-generiert" einschalten. Lied in TikTok leise dazulegen.
