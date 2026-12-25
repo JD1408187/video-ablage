@@ -28,23 +28,23 @@ def pl(f,d=.5,k=9):x=tt(d);return (np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)*np
 hat=lambda d=.05,k=80:np.diff(rng.normal(size=int(d*SR)+1))*np.exp(-tt(d)*k)
 def kick():x=tt(.28);return np.sin(2*np.pi*(48*x+5.5*(1-np.exp(-x*34))))*np.exp(-x*11)
 def snap():x=tt(.13);return np.convolve(rng.normal(size=len(x)),np.ones(3)/3,'same')*np.exp(-x*34)
-b=60/126;q=0;C=[[57,60,64,69],[53,57,60,65],[48,52,55,60],[55,59,62,67]]
-while q*b/2<T[16]:
-    x=q*b/2;c=C[(q//8)%4]
-    if not T[14]-.05<x<T[15]-.05:
-        put(mu,pl(hz(c[[0,2,3,1,2,3,1,2][q%8]]+12),.4,8),x+(.02 if q%2 else 0),.26)
-        if q%8 in(0,3,6):put(mu,pl(hz(c[0]-24),.5,5),x,.7)
-        if q%4==0:put(mu,kick(),x,.9)
-        if q%4==2:put(mu,pl(330,.12,38),x,.3)
+J=T[27]+jump
+def piz(f,d=.45,k=11):x=tt(d);return sum(np.sin(2*np.pi*f*h*x)*np.exp(-x*k*(.6+.5*h))/h**1.3 for h in range(1,7))*np.minimum(1,x*350)
+def cel(f):x=tt(1.5);return (np.sin(2*np.pi*f*x)+.35*np.sin(2*np.pi*f*3*x)*np.exp(-x*5))*np.exp(-x*3)*np.minimum(1,x*300)
+def pad(f,d):x=tt(d);return sum(np.sin(2*np.pi*f*(1+z)*x+z*900)+.3*np.sin(4*np.pi*f*(1+z)*x) for z in(-.002,.0017))*np.minimum(1,x/.35)*np.minimum(1,(d-x)/.35)
+b=60/96;AK=[(45,[57,60,64]),(41,[57,60,65]),(38,[57,62,65]),(40,[56,59,64])];ME=[76,0,72,0,74,72,71,0, 72,0,69,0,72,74,77,0, 77,0,74,0,72,71,69,0, 68,0,71,0,74,0,76,0]
+q=0
+while q*b/2<end:
+    x=q*b/2;ba,ch=AK[(q//8)%4];k=q%8
+    if k==0:
+        for n in ch:put(mu,pad(hz(n),4*b+.3),x,.11)
+    if k in(0,4):put(mu,piz(hz(ba),.8,5),x,.75)
+    if k in(2,6,3):put(mu,piz(hz(ba+12),.5,8),x,.35)
+    if k%2:
+        for n in ch:put(mu,piz(hz(n)),x,.2)
+    n=ME[q%32]
+    if n:put(mu,cel(hz(n)),x,.3);put(mu,cel(hz(n)),x+b*.75,.07)
     q+=1
-x=tt(end-T[16]);put(mu,sum(np.sin(2*np.pi*hz(n)*x*(1+.0015*j)+.7*np.sin(2*np.pi*.17*x+j)) for j,n in enumerate([33,40,45,48,51]))*np.minimum(1,x/1.2),T[16],.17)
-y=T[16]+.3
-while y<T[27]-.2:
-    if not T[22]-.1<y<T[24]:put(mu,pl(hz([81,80,76,75][int((y-T[16])/.8)%4]),1.6,2.6),y,.17)
-    y+=.8
-y=T[22]
-while y<T[24]-.1:put(mu,kick(),y,1.2);put(mu,pl(hz(45+[0,0,3,1][int((y-T[22])/.2)%4]),.2,12),y,.5);y+=.2
-J=T[27]+jump;mu[int((J-.5)*SR):int(J*SR)]*=.03;mu[int((T[17]+.7)*SR):int((T[18]-.05)*SR)]*=.25
 bell=lambda f=1:pl(1318*f,.7,6)+.7*pl(1976*f,.7,7)
 def boom():x=tt(1.7);return np.sin(2*np.pi*(34*x+10*(1-np.exp(-x*9))))*np.exp(-x*2.4)
 def wh(d=.34):x=tt(d);n=rng.normal(size=len(x));return np.convolve(n,np.ones(10)/10,'same')*np.sin(np.pi*x/d)**2
@@ -56,4 +56,8 @@ put(fx,boom(),T[8]+.65,1);put(fx,bell(1.2),T[8]+.65,.3);put(fx,pl(196,.5,9),T[9]
 put(fx,boom(),T[20]+.45,1.1);x=tt(1.3);put(fx,sum(np.sin(2*np.pi*hz(n)*x) for n in(68,69,74,75))*np.exp(-x*2.2)*np.minimum(1,x*60),T[20]+.45,.15);put(fx,boom(),T[21],.8)
 put(fx,bell(1.1),J,.5);put(fx,boom(),J,1.1);put(fx,boom(),J+.75,1.4);x=tt(1.5);put(fx,sum(np.sin(2*np.pi*hz(n)*x*(1+.004*np.sin(35*x))) for n in(56,57,62,63,69,75,80))*np.exp(-x*1.6)*np.minimum(1,x*90),J+.75,.17)
 for a,s in V:put(vo,s,a)
-en=np.convolve(abs(vo)>.01,np.ones(4000)/4000,'same');o=(vo*1.3+mu*.14*(1-.5*en)+fx*.27*(1-.3*en))[:N];f=int(.05*SR);o[-f:]*=np.linspace(1,0,f);sf.write('p3/ak.wav',o/abs(o).max()*.95,SR);sf.write('v2/stimme.wav',vo[:N]*2,SR)
+f=int(.05*SR)
+rms=lambda x:np.sqrt((x[abs(x)>.01]**2).mean())
+mu=mu/rms(mu[:N])*rms(vo)*10**(-19/20)
+for name,g in(('ak_ohne',0),('ak_musik',1)):
+    o=(vo*1.3+mu*1.3*g+fx*.2)[:N];o[-f:]*=np.linspace(1,0,f);sf.write(f'p3/{name}.wav',o/abs(o).max()*.95,SR)
