@@ -35,8 +35,7 @@ while q*b/2<T[16]:
         put(mu,pl(hz(c[[0,2,3,1,2,3,1,2][q%8]]+12),.4,8),x+(.02 if q%2 else 0),.26)
         if q%8 in(0,3,6):put(mu,pl(hz(c[0]-24),.5,5),x,.7)
         if q%4==0:put(mu,kick(),x,.9)
-        if q%4==2:put(mu,snap(),x,.35)
-        put(mu,hat(),x,.1 if q%2 else .05)
+        if q%4==2:put(mu,pl(330,.12,38),x,.3)
     q+=1
 x=tt(end-T[16]);put(mu,sum(np.sin(2*np.pi*hz(n)*x*(1+.0015*j)+.7*np.sin(2*np.pi*.17*x+j)) for j,n in enumerate([33,40,45,48,51]))*np.minimum(1,x/1.2),T[16],.17)
 y=T[16]+.3
@@ -44,12 +43,11 @@ while y<T[27]-.2:
     if not T[22]-.1<y<T[24]:put(mu,pl(hz([81,80,76,75][int((y-T[16])/.8)%4]),1.6,2.6),y,.17)
     y+=.8
 y=T[22]
-while y<T[24]-.1:put(mu,kick(),y,1.2);put(mu,hat(.04,90),y+.1,.14);put(mu,pl(hz(45+[0,0,3,1][int((y-T[22])/.2)%4]),.2,12),y,.5);y+=.2
+while y<T[24]-.1:put(mu,kick(),y,1.2);put(mu,pl(hz(45+[0,0,3,1][int((y-T[22])/.2)%4]),.2,12),y,.5);y+=.2
 J=T[27]+jump;mu[int((J-.5)*SR):int(J*SR)]*=.03;mu[int((T[17]+.7)*SR):int((T[18]-.05)*SR)]*=.25
 bell=lambda f=1:pl(1318*f,.7,6)+.7*pl(1976*f,.7,7)
 def boom():x=tt(1.7);return np.sin(2*np.pi*(34*x+10*(1-np.exp(-x*9))))*np.exp(-x*2.4)
 def wh(d=.34):x=tt(d);n=rng.normal(size=len(x));return np.convolve(n,np.ones(10)/10,'same')*np.sin(np.pi*x/d)**2
-for c in T[1:]:put(fx,wh(),c-.17,.75)
 put(fx,bell(),T[1]+.4,.16)
 for j in range(6):put(fx,pl(hz(76+[0,3,7,12,15,19][j]),.5,8),T[2]+j*.05,.12)
 put(fx,bell(),T[4]+.5,.4);put(fx,pl(880,.25,14),T[5]+.35,.3);put(fx,bell(.8),T[6]+.35,.25)
