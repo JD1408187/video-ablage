@@ -23,3 +23,10 @@ Stand 26.12. abends (Nutzer: Musik fehlt, sauberer, schärfer, flüssiger):
 - 60 Bilder pro Sekunde (FP in rk.js und rend.sh). `weich()` in e2.js glättet jede Haltung über ein Zeitfenster mit Ausholen und Nachfedern: Haltungen dürfen im Skript hart umschalten, nie mehr von Hand glätten. Sprünge: Bogen plus Stauchen bei der Landung.
 - Untertitel bei y=1370, Gesichter und Hauptgegenstand darüber halten. Figuren müssen handeln, nicht nur stehen und mit den Armen wackeln. Orte wechseln.
 - Musik wird im Handy-Bereich 400-6000 Hz eingepegelt (MUDB, Standard -11 dB unter Stimme, in Pausen lauter). Prüfen: `lauf.py`, Ziel leiseste 10 % etwa -18 bis -21 dB. Bassige oder dünne Stücke meiden.
+
+Recherche und Vergleich mit den 6 Vorbildern (26.12., Auftrag des Nutzers):
+- Geteilt wird, was stark aufwühlt: Staunen, Angst, Wut (Berger/Milkman 2012). Traurig und ruhig wird weniger geteilt. Prozentzahlen zu "3 Sekunden" stammen aus Marketing-Blogs, nur grobe Richtwerte.
+- Die starken Vorbilder haben EIN riesiges Ding, das die Regel ohne Ton zeigt (Wippe über Krokodilen, Stadt auf Chamäleon, Heuhaufen). Eine Regel, die nur aus Worten oder einer Zahl besteht, ist schwächer.
+- Witze vom Anfang lösen am Ende das Problem (Oma und Nadel, farbenblinder Papa und Tafeln). Gefahr steigt sichtbar. Letzter Satz lädt zum Nochmalsehen ein.
+- Bild: Schnitte pro Minute und Bewegung sind bei uns gleich hoch wie bei den Vorbildern, daran liegt es nicht. Unterschied: Wechsel riesig/winzig fast bei jedem Satz, jeder Satz hat ein eigenes Bild, Dunst staffelt die Tiefe, eigene Welt statt immer Marktplatz, das große Ding ist fast immer zu sehen.
+- Ablauf: Geschichte zuerst als Text an den Nutzer, bauen erst nach seinem Ja.
