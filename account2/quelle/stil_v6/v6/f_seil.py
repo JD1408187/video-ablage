@@ -1,6 +1,6 @@
 GAP={0:.2,1:.2,2:.25,3:.2,4:.3,5:.25,6:.3,7:.45,8:.35,9:.35,10:.35,11:.4,12:.35,13:.3,14:.35,15:.25,16:.35,17:.3,18:.35,19:.25}
 END=2.6
-MU=('Sneaky_Adventure',0)
+MU=('Sneaky_Snitch',0)
 def E_():
     R=[(0,0,0,boom,1.6),(0,'reißt',0,lambda:boing(.5),.5),(0,'weltall',-.1,runter,.4),(1,'niemand',0,boom,1.4),(1,'anfassen',0,klopf,2.4),(2,'nagt',0,knack,1.1),(2,'alles',.35,klopf,1.8),(3,'zählt',0,lambda:bell(.8),.25),(3,'fäden',.1,lambda:bell(1),.25),(3,'drei',0,boom,1.6),
     (4,'durch',0,klick,2.6),(4,'durch',.05,lambda:boing(.7),.6),(4,'keiner',0,grusel,.16),(5,0,0,plopp,1),(6,0,0,glocke,.5),(6,'mit',0,klopf,1.4),(6,'mit',.4,klopf,1.4),(6,'riesigen',0,klick,2.2),(7,0,-.05,boom,2.4),(8,0,0,klick,3),(8,0,.05,lambda:boing(.6),.7),(8,'ich',.3,klopf,2),

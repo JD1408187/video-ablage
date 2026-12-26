@@ -18,3 +18,8 @@ Regeln: keine Wusch-Geräusche, einmal "Folg mir", Cliffhanger, keine fremden Fi
 Geschichte (Vorbild `F['seil']`): eine Idee und eine Regel in den ersten 5 Sekunden, die man sofort sieht. Folgen für die Familie, persönlicher Einsatz, Problem wird logisch schlimmer, Lösung kommt aus einem am Anfang versteckten Hinweis (Seil: Hamster und Riesenhand), Ende mit Rückgriff. Kein Springen von Gag zu Gag. Länge 50 bis 75 s, je nach Geschichte.
 
 Bild (Vorbild `p6/s_seil.js`): große Ausblicke mit Tiefe, mindestens drei Orte oder Tageszeiten, Figuren handeln, immer Nebenbewegung, Schnitt etwa alle 1,6 bis 2,5 s. Gesichter nicht hinter dem Untertitel. PointLight-Stärke klein halten (Laterne 28, Riese einige Tausend), sonst brennt das Bild aus.
+
+Stand 26.12. abends (Nutzer: Musik fehlt, sauberer, schärfer, flüssiger):
+- 60 Bilder pro Sekunde (FP in rk.js und rend.sh). `weich()` in e2.js glättet jede Haltung über ein Zeitfenster mit Ausholen und Nachfedern: Haltungen dürfen im Skript hart umschalten, nie mehr von Hand glätten. Sprünge: Bogen plus Stauchen bei der Landung.
+- Untertitel bei y=1370, Gesichter und Hauptgegenstand darüber halten. Figuren müssen handeln, nicht nur stehen und mit den Armen wackeln. Orte wechseln.
+- Musik wird im Handy-Bereich 400-6000 Hz eingepegelt (MUDB, Standard -11 dB unter Stimme, in Pausen lauter). Prüfen: `lauf.py`, Ziel leiseste 10 % etwa -18 bis -21 dB. Bassige oder dünne Stücke meiden.

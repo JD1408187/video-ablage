@@ -102,9 +102,15 @@ nm_,ab_=MU;y_,_=librosa.load(f'v7/km/{nm_}.mp3',sr=SR,offset=ab_,duration=end+4)
 def spannung(i,k,o=0):
     a0=wo(i,k)+o;x=tt(end-a0);dr=sum(np.sin(2*np.pi*f*x+.6*np.sin(2*np.pi*.7*x+q)) for q,f in enumerate((hz(45),hz(52),hz(57),hz(60))))*np.minimum(1,x/1.5)*.12*(1+.25*np.sin(2*np.pi*3.7*x));put(mu,dr,a0,1)
 def senk(a,b_,g,r=.18):
-    e=np.interp(np.arange(len(mu))/SR,[a-r,a,b_,b_+r],[1,g,g,1]);mu[:]*=e
+    e=np.interp(np.arange(len(mu))/SR,[a-r,a,b_,b_+r],[1,g,g,1]);mu[:]*=np.maximum(e,.0 if g==0 else .45)
 S_()
 for a,s in A:put(vo,s,a)
-rms=lambda x:np.sqrt((x[abs(x)>.01]**2).mean());mu=mu/rms(mu[:N])*rms(vo)*10**(-15/20);f=int(.05*SR)
+from scipy.signal import butter,sosfilt,sosfiltfilt
+# Musik nach Handy-Lautsprecher (400-6000 Hz) einpegeln, in Sprechpausen anheben
+sosb=butter(3,[400,6000],'band',fs=SR,output='sos');rms=lambda x:np.sqrt((x[abs(x)>.004]**2).mean());hb=lambda x:rms(sosfilt(sosb,x))
+mu=sosfiltfilt(butter(2,110,'high',fs=SR,output='sos'),mu)
+mu=mu/hb(mu[:N])*hb(vo[:N])*10**(float(os.environ.get('MUDB','-11'))/20)
+hu=np.sqrt(np.convolve(vo**2,np.ones(4410)/4410,'same'));hu=np.convolve((hu>.02).astype(float),np.hanning(8820)/np.hanning(8820).sum(),'same');mu*=1.45-.45*hu
+f=int(.05*SR)
 for nm,g in(('ohne',0),('musik',1)):
-    o=(vo*1.3+mu*1.3*g+fx*.15)[:N];o[-f:]*=np.linspace(1,0,f);sf.write(f'p6/ak_{V}_{nm}.wav',o/abs(o).max()*.95,SR)
+    o=(vo*1.3+mu*1.3*g+fx*.2)[:N];o[-f:]*=np.linspace(1,0,f);sf.write(f'p6/ak_{V}_{nm}.wav',o/abs(o).max()*.95,SR)

@@ -1,5 +1,5 @@
 # rend.sh <folge> <prozesse>: rendert in Teilen, wiederholt fehlende Teile, prueft die Bildzahl
-cd "$(dirname "$0")"; v=$1; n=${2:-4}; E=$(node -p "Math.round(JSON.parse(require('fs').readFileSync('kt_$v.json')).end*30)"); m=$((n*4)); q=$(((E+m-1)/m))
+cd "$(dirname "$0")"; v=$1; n=${2:-4}; E=$(node -p "Math.round(JSON.parse(require('fs').readFileSync('kt_$v.json')).end*${FP:-60})"); m=$((n*4)); q=$(((E+m-1)/m))
 [ -z "$WEITER" ] && rm -f teile/${v}_*.mp4
 zahl(){ ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$1" 2>/dev/null; }
 offen(){ for i in $(seq 0 $((m-1))); do a=$((i*q)); b=$((a+q)); [ $b -gt $E ] && b=$E; [ "$(zahl teile/$(printf '%s_%05d' $v $a).mp4)" = "$((b-a))" ] || echo $a $b; done; }
