@@ -13,11 +13,9 @@ KETTE='highpass=f=70,equalizer=f=280:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.1:g
 def klang(f,tempo=1.):
     r=subprocess.run(['ffmpeg','-v','error','-i',f,'-af',(f'atempo={tempo:.3f},' if abs(tempo-1)>.02 else '')+KETTE,'-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True);a=np.frombuffer(r.stdout,np.float32).astype(float);return a*.13/np.sqrt((a[abs(a)>.01]**2).mean())
 def eben(f):
-    # Erzaehler-Bloecke auf aehnliche Kinderhoehe bringen (262 bis 290 Hz), sonst springt die Stimme
-    import parselmouth;from parselmouth.praat import call
-    s=parselmouth.Sound(f);p=s.to_pitch(None,150,520).selected_array['frequency'];h=float(np.median(p[p>0]));z=float(np.clip(h,262,290))
-    if abs(z/h-1)<.02:return f
-    g=f.replace('v6/','v6/h_');call(s,'Change gender',150,520,1.0,z,1.0,1.0).save(g,'WAV');print(f,round(h),'->',round(z));return g
+    # wie bei den Vorbildern: Maennerstimme schneller abspielen, dadurch hoeher (alle Bloecke auf 172 Hz)
+    sys.path.insert(0,'v8');from hoch import hoch
+    g=f.replace('v6/','v6/h_');print(f,'Hoehe %.0f x%.2f -> %.0f'%hoch(f,g));return g
 def putz(a,mx):
     e=np.convolve(abs(a),np.ones(441)/441,'same');nz=np.where(e>.01)[0];a=a[max(0,nz[0]-700):nz[-1]+3000];e=np.convolve(abs(a),np.ones(882)/882,'same')>.007;k=np.ones(len(a));run=0
     for q in range(0,len(a),441):
@@ -41,7 +39,7 @@ def woerter(a,w):
 BL=[];i=0
 for f in sorted(glob.glob(f'v6/{V}_??.json')):BL.append(json.load(open(f)))
 roh={b[0]:sf.info(f'v6/{V}_{b[0]:02d}.wav').duration for b in BL};nw=sum(len(L[i][1].split()) for b in BL for i in b)
-TP=float(np.clip(3.3/(nw/sum(roh.values())),1,1.22));TP=float(os.environ.get('TP',TP));print('Tempo',round(TP,2))
+TP=1.0;TP=float(os.environ.get('TP',TP));print('Tempo',round(TP,2))
 teil={}
 for b in BL:
     a=putz(klang(eben(f'v6/{V}_{b[0]:02d}.wav'),TP),.15);w=[x for i in b for x in L[i][1].split()];ts,ra,h=woerter(a,w);print(b,'Text',round(ra,2),h if ra<1 else 'ok');p=0;ab=0
