@@ -30,3 +30,5 @@ Recherche und Vergleich mit den 6 Vorbildern (26.12., Auftrag des Nutzers):
 - Witze vom Anfang lösen am Ende das Problem (Oma und Nadel, farbenblinder Papa und Tafeln). Gefahr steigt sichtbar. Letzter Satz lädt zum Nochmalsehen ein.
 - Bild: Schnitte pro Minute und Bewegung sind bei uns gleich hoch wie bei den Vorbildern, daran liegt es nicht. Unterschied: Wechsel riesig/winzig fast bei jedem Satz, jeder Satz hat ein eigenes Bild, Dunst staffelt die Tiefe, eigene Welt statt immer Marktplatz, das große Ding ist fast immer zu sehen.
 - Ablauf: Geschichte zuerst als Text an den Nutzer, bauen erst nach seinem Ja.
+
+MUSIK AB 26.12. 15:08 (Nutzer wörtlich: "bearbeite auf beiden Accounts die Videos neu mit dem Sound"): IMMER der eigene Sound des Nutzers, `MU=('Eigen_2account',0)` in v7/km (Quelle: `sound_2account_loop_65s.mp3` auf dem Branch main). Das geht jeder älteren Musikregel vor. Dann KEINE Musik-Zeile in die Caption. Vor jedem Post Uhrzeit prüfen: nach 17:23 war ein Tausch in Buffer nicht mehr möglich.
