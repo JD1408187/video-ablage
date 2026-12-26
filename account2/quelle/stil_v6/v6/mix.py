@@ -36,7 +36,7 @@ def woerter(a,w):
 BL=[];i=0
 for f in sorted(glob.glob(f'v6/{V}_??.json')):BL.append(json.load(open(f)))
 roh={b[0]:sf.info(f'v6/{V}_{b[0]:02d}.wav').duration for b in BL};nw=sum(len(L[i][1].split()) for b in BL for i in b)
-TP=float(np.clip(3.3/(nw/sum(roh.values())),1,1.22));print('Tempo',round(TP,2))
+TP=float(np.clip(3.3/(nw/sum(roh.values())),1,1.22));TP=float(os.environ.get('TP',TP));print('Tempo',round(TP,2))
 teil={}
 for b in BL:
     a=putz(klang(f'v6/{V}_{b[0]:02d}.wav',TP),.15);w=[x for i in b for x in L[i][1].split()];ts,ra,h=woerter(a,w);print(b,'Text',round(ra,2),h if ra<1 else 'ok');p=0;ab=0
