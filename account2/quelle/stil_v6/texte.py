@@ -211,3 +211,18 @@ F['seil']=[('n','In dieser Stadt hält uns nur ein einziges Seil fest. Reißt es
 ('n','Knacks. Und plötzlich ist es ganz still. Wir fliegen. Wir sind frei!'),
 ('n','Guck den Anfang nochmal. Seine Hand war die ganze Zeit da.'),
 ('n','Nur eins weiß keiner: Wohin fliegen wir jetzt? Folg mir, dann erfährst du es zuerst!')]
+
+F['sirup']=[('n','In dieser Stadt kam die Flut nicht aus dem Meer. Sondern aus einem Tank voller Sirup.'),
+('n','Das ist wirklich passiert. In Boston, vor über hundert Jahren.'),
+('n','Der Tank ist so hoch wie ein fünfstöckiges Haus. Und er ist undicht.'),
+('n','Die Kinder freuen sich. Sie holen sich den Sirup mit Eimern.'),
+('n','Ein Arbeiter warnt seine Chefs. Und was machen die?'),
+('n','Sie streichen den Tank braun. Jetzt sieht man die Lecks nicht mehr.'),
+('n','Dann, im Januar, knallt es.'),
+('n','Eine Welle aus Sirup. Höher als ein Haus. Und schneller als ein Auto in der Stadt.'),
+('n','Einundzwanzig Menschen sterben.'),
+('n','Die Firma sagt, das war eine Bombe.'),
+('n','Sechs Jahre streiten sie vor Gericht. Dann muss die Firma zahlen.'),
+('n','Folg mir für mehr verrückte wahre Geschichten!'),
+('n','Und wenn bei dir zu Hause mal was tropft:'),
+('n','Bitte nicht einfach überstreichen.')]

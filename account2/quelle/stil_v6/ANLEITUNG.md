@@ -48,3 +48,9 @@ Alter Stand liegt in `p6/alt_v6/`. Gleiches Aussehen kommt automatisch, wenn `e1
 3. Aenderungen an `e1/e2` immer an `s_optik.js` (Teststrecke: Metall, Nahaufnahme, Gras, Nacht nass, Wasser, Menge, Laufen/Springen, Wolken) und gegen den alten Stand vergleichen, erst dann behalten.
 Rechenzeit: etwa 2,3 s je Bild und Prozess, 40-s-Video rund 25 bis 30 min mit 4 Prozessen.
 Musik: immer der eigene Sound (`Eigen_2account`), Laenge 30 bis 40 s.
+
+### Fluessigkeiten (aus „Sirup“)
+- `p6/s_sirup.js`: `welle(c,breite,laenge)` mit `.set(z,hoehe,t)` = Riesenwelle mit Ueberhang, `spritz` = Tropfen (laenglich, nie runde Baelle), `leck` = Spur mit Tropfen, `tank`, Backstein-Strasse `stadt`, `zimmer`.
+- Farbe von Sirup/Schlamm: gruenen Anteil hoch halten (`#5c4110`), sonst zieht das Farbbild ins Blutrote.
+- `flimmer.py` schlaegt bei schnellen Szenen immer an. Dann vier Bilder im Abstand von 1 nebeneinander ansehen: laeuft die Form sauber weiter, ist es Bewegung, kein Flimmern.
+- Vor dem Rendern Blaetter bei .5 UND .9 pruefen (Figuren, die aus dem Bild laufen).
