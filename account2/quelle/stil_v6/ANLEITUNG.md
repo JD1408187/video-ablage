@@ -32,3 +32,18 @@ Recherche und Vergleich mit den 6 Vorbildern (26.12., Auftrag des Nutzers):
 - Ablauf: Geschichte zuerst als Text an den Nutzer, bauen erst nach seinem Ja.
 
 MUSIK AB 26.12. 15:08 (Nutzer wörtlich: "bearbeite auf beiden Accounts die Videos neu mit dem Sound"): IMMER der eigene Sound des Nutzers, `MU=('Eigen_2account',0)` in v7/km (Quelle: `sound_2account_loop_65s.mp3` auf dem Branch main). Das geht jeder älteren Musikregel vor. Dann KEINE Musik-Zeile in die Caption. Vor jedem Post Uhrzeit prüfen: nach 17:23 war ein Tausch in Buffer nicht mehr möglich.
+
+# Optik-Grundbaustein (neu, gilt fuer JEDE neue Folge)
+Alter Stand liegt in `p6/alt_v6/`. Gleiches Aussehen kommt automatisch, wenn `e1.js`/`e2.js` benutzt werden.
+- **Licht:** Spiegelungen kommen vom eigenen Himmel samt Sonne (`umgebung`), je Stimmung `licht('tag'|'abend'|'nacht')`. Farbe strahlt von Flaechen ab (`o.gi`, normal .55). Glatte Flaechen spiegeln das Bild (automatisch ab Rauheit < .55).
+- **Material:** `M(farbe,{art:n})` oder `art(material,n)`: 1 Stoff, 2 Haut, 3 Haar, 4 Stein/Putz, 5 Fels, 6 Holz, 7 Blatt, 8 Wolke. Gold: `M('#ffc861',{metalness:1,roughness:.24})`.
+- **Hoehenbilder** (`bumpMap`) werden automatisch zu echten Normal-Maps. Nie Rillen unter 2 Pixel Breite zeichnen, das flimmert.
+- **Bausteine:** `gras(c,n,()=>[x,z],hoehe)`, `baum`, `busch`, `laub`, `wolke`, `wolkenmeer(c,y,innen,aussen,n)`, `wasser(geo,farbe)`, `nass(1)` = nasse Strasse, `fell(mesh,laenge,dichte,schalen,zug,[[x,y,z,r]])` (letzte Liste: Augen freihalten!).
+- **Bewegung:** `gehe(g,t,[x,z],[x,z],tempo)` statt walk + Position (Fuesse rutschen nicht), `sprung(g,u,hoehe,dauer)` mit Ausholen/Strecken/Landen, Haare schwingen und Pupillen wandern von selbst.
+- **Nachts** immer 2 bis 4 warme `PointLight` an Laternen/Fenstern und gern `nass(1)`.
+## Pflicht-Pruefung vor jedem Rendern
+1. `bash p6/vor.sh <key> .6 0 1 2 3 4 5` zeigt Szenen als Tafel. Fragen: Augen frei? Himmel nicht leer? Vordergrund, Mitte, Ferne gefuellt? Nichts reinweiss? Nichts steckt ineinander?
+2. Eine bewegte Stelle: `node rk.js <key> v A B` (14 Bilder), dann `flimmer.py teile/<datei>`: Zittern/Detail ueber ~.75 = Flimmern, `hitze.py bild.png teile/<datei>` zeigt wo.
+3. Aenderungen an `e1/e2` immer an `s_optik.js` (Teststrecke: Metall, Nahaufnahme, Gras, Nacht nass, Wasser, Menge, Laufen/Springen, Wolken) und gegen den alten Stand vergleichen, erst dann behalten.
+Rechenzeit: etwa 2,3 s je Bild und Prozess, 40-s-Video rund 25 bis 30 min mit 4 Prozessen.
+Musik: immer der eigene Sound (`Eigen_2account`), Laenge 30 bis 40 s.
