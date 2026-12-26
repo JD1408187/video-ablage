@@ -46,3 +46,7 @@ Würdest du die 13 drücken? 🔴 Schau bis zum Schluss!
 #indieserstadt #inthistown #superkräfte #gruselgeschichte #storytime
 
 Alle: Hinweis "KI-generiert" einschalten. Lied in TikTok leise dazulegen.
+
+**Das Riesen-Ei (`stadt_ei.mp4`, neuer Stil, 61,8 s)**
+Hast du sie schon in der ersten Sekunde gesehen? 👀 Folg mir für Teil 2!
+#indieserstadt #inthistown #drache #storytime #animation
