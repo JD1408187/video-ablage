@@ -2,7 +2,7 @@
 import sys,subprocess,numpy as np,parselmouth,soundfile as sf
 def hoehe(f):
     p=parselmouth.Sound(f).to_pitch_ac(None,70,voicing_threshold=.55,pitch_ceiling=420).selected_array['frequency'];return float(np.median(p[p>0]))
-def hoch(a,b,ziel=172,tempo=.9):
+def hoch(a,b,ziel=172,tempo=.83):
     h=hoehe(a);k=float(np.clip(ziel/h,1.2,1.5));sr=sf.info(a).samplerate
     subprocess.run(['ffmpeg','-v','error','-y','-i',a,'-af',f'asetrate={int(sr*k)},aresample=48000:resampler=soxr,atempo={tempo},highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120','-ar','24000',b],check=True);return h,k,hoehe(b)
 if __name__=='__main__':
