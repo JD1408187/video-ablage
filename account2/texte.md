@@ -47,6 +47,7 @@ Würdest du die 13 drücken? 🔴 Schau bis zum Schluss!
 
 Alle: Hinweis "KI-generiert" einschalten. Lied in TikTok leise dazulegen.
 
-**Das Riesen-Ei (`stadt_ei.mp4`, neuer Stil, 61,8 s)**
+**Das Riesen-Ei (`stadt_ei.mp4`, neuer Stil, Kinderstimme, 53,4 s)**
 Hast du sie schon in der ersten Sekunde gesehen? 👀 Folg mir für Teil 2!
 #indieserstadt #inthistown #drache #storytime #animation
+Musik: Quirky Dog – Kevin MacLeod (CC BY 4.0)
