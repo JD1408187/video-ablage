@@ -41,6 +41,7 @@ Alter Stand liegt in `p6/alt_v6/`. Gleiches Aussehen kommt automatisch, wenn `e1
 - **Bausteine:** `gras(c,n,()=>[x,z],hoehe)`, `baum`, `busch`, `laub`, `wolke`, `wolkenmeer(c,y,innen,aussen,n)`, `wasser(geo,farbe)`, `nass(1)` = nasse Strasse, `fell(mesh,laenge,dichte,schalen,zug,[[x,y,z,r]])` (letzte Liste: Augen freihalten!).
 - **Bewegung:** `gehe(g,t,[x,z],[x,z],tempo)` statt walk + Position (Fuesse rutschen nicht), `sprung(g,u,hoehe,dauer)` mit Ausholen/Strecken/Landen, Haare schwingen und Pupillen wandern von selbst.
 - **Nachts** immer 2 bis 4 warme `PointLight` an Laternen/Fenstern und gern `nass(1)`.
+- **Ferne:** `ferne(c)` in jede Szene auf dem Dorfplatz (zweite Haeuserreihe, Wald, Berge). Nicht bei Inseln/Tuermen ueber Wolken, dort `wolkenmeer`. `nachtlicht(c)` setzt Laternen mit Licht.
 ## Pflicht-Pruefung vor jedem Rendern
 1. `bash p6/vor.sh <key> .6 0 1 2 3 4 5` zeigt Szenen als Tafel. Fragen: Augen frei? Himmel nicht leer? Vordergrund, Mitte, Ferne gefuellt? Nichts reinweiss? Nichts steckt ineinander?
 2. Eine bewegte Stelle: `node rk.js <key> v A B` (14 Bilder), dann `flimmer.py teile/<datei>`: Zittern/Detail ueber ~.75 = Flimmern, `hitze.py bild.png teile/<datei>` zeigt wo.
