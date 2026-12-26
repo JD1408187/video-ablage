@@ -7,6 +7,9 @@ for z in Z:
     a,b=math.ceil(T[z]*FP-1e-3),math.ceil(T[z+1]*FP-1e-3)
     if S and S[-1][1]==a:S[-1][1]=b
     else:S.append([a,b])
+# AB='431:442' verschiebt einen Schnittanfang (wenn dort noch ein Wort aus der gestrichenen Szene haengt)
+for x in os.environ.get('AB','').split():
+    a,b=map(int,x.split(':'));[s_.__setitem__(0,b) for s_ in S if s_[0]==a]
 o,_=sf.read(f'p6/ak_{V}_ohne.wav');o=o if o.ndim==1 else o.mean(1);f=int(.012*SR);t=[]
 for a,b in S:
     x=o[round(a*SR/FP):round(b*SR/FP)].copy();x[:f]*=np.linspace(0,1,f);x[-f:]*=np.linspace(1,0,f);t.append(x)
@@ -19,3 +22,9 @@ hu=np.sqrt(np.convolve(vo**2,np.ones(4410)/4410,'same'));w=np.hanning(8820);hu=n
 y=vo+mu;q=int(.4*SR);y[-q:]*=np.linspace(1,0,q);sf.write(f'v9/{V}_k.wav',y/abs(y).max()*.95,SR)
 sel='+'.join(f'between(n,{a},{b-1})' for a,b in S)
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'p6/bild_{V}.mp4','-i',f'v9/{V}_k.wav','-vf',f"select='{sel}',setpts=N/{FP}/TB",'-r',str(FP),'-c:v','libx264','-crf','19','-maxrate','14M','-bufsize','28M','-preset','medium','-pix_fmt','yuv420p','-af','loudnorm=I=-13.6:TP=-1.5,aresample=44100','-ac','2','-c:a','aac','-b:a','192k','-movflags','+faststart',f'buf/{V}_kurz.mp4'],check=True);print('FERTIG')
+
+# Pruefung: an jedem Schnitt muss Stille sein
+for a,b in S:
+    for q,n in((a,'Anfang'),(b,'Ende')):
+        i=round(q*SR/FP);r=np.sqrt((o[max(0,i-900):i+900]**2).mean());
+        if r>.02:print('ACHTUNG Ton am Schnitt',n,q,round(r,3))

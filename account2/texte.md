@@ -55,18 +55,18 @@ Musik: Quirky Dog – Kevin MacLeod (CC BY 4.0)
 **Das Seil (neue Machart, Stimme Superkraft)**
 Hast du die Hand gleich am Anfang gesehen? 👀 Folg mir für Teil 2!
 #indieserstadt #deutsch #plottwist #storytime #animation
-Musik: Sneaky Adventure – Kevin MacLeod (CC BY 4.0)
+Musik: Sneaky Snitch – Kevin MacLeod (CC BY 4.0)
 
 ## Der Stöpsel (neue Stimme), Sa 26.12. 17:23
 Hättest du den Stöpsel gezogen? 🛁 Folg mir für Teil 2!
 
 #indieserstadt #deutsch #plottwist #storytime #animation
 
-Musik: Quirky Dog – Kevin MacLeod (CC BY 4.0)
+Musik: Fluffing a Duck – Kevin MacLeod (CC BY 4.0)
 
 ## Tanzwut (Fakten, neue Stimme), So 27.12. 12:39
 Wippt dein Fuß gerade auch? 💃 Folg mir für mehr verrückte wahre Geschichten!
 
 #wusstestdu #fakten #geschichte #mittelalter #wahregeschichte
 
-Musik: Quirky Dog – Kevin MacLeod (CC BY 4.0)
+Musik: Run Amok – Kevin MacLeod (CC BY 4.0)
