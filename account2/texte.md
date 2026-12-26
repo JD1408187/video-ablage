@@ -51,3 +51,8 @@ Alle: Hinweis "KI-generiert" einschalten. Lied in TikTok leise dazulegen.
 Hast du sie schon in der ersten Sekunde gesehen? 👀 Folg mir für Teil 2!
 #indieserstadt #inthistown #drache #storytime #animation
 Musik: Quirky Dog – Kevin MacLeod (CC BY 4.0)
+
+**Das Seil (neue Machart, Stimme Superkraft)**
+Hast du die Hand gleich am Anfang gesehen? 👀 Folg mir für Teil 2!
+#indieserstadt #inthistown #plottwist #storytime #animation
+Musik: Sneaky Adventure – Kevin MacLeod (CC BY 4.0)
