@@ -69,7 +69,7 @@ def wo(i,k):
     k,*o=k.split('#');o=int(o[0]) if o else 1;return t0+ts[[p for p,x in enumerate(n) if x==k][o-1]]
 T=[0 if j==0 else round(wo(i,k)-.05,3) for j,(i,k) in enumerate(Z)]
 fo=[wo(i,'folg' if 'folg' in [norm(x) for x in l.split()] else 'folgt') for i,(_,l) in enumerate(L) if {'folg','folgt'}&{norm(x) for x in l.split()}]
-json.dump(dict(t=T,end=end,words=W,abo=round(fo[-1],3),lw=[[[x,round(t0+y,3)] for x,y in zip(n,ts)] for t0,n,ts in st]),open(f'p6/kt_{V}.json','w'));print('ENDE',end,len(T),[float(round(x,1)) for x in np.diff(T+[end])])
+json.dump(dict(t=T,end=end,words=W,abo=round((fo or [wo(len(L)-1,0)])[-1],3),lw=[[[x,round(t0+y,3)] for x,y in zip(n,ts)] for t0,n,ts in st]),open(f'p6/kt_{V}.json','w'));print('ENDE',end,len(T),[float(round(x,1)) for x in np.diff(T+[end])])
 # ---- Musik und Effekte (ohne Rauschen)
 rng=np.random.default_rng(2);N=int(end*SR);mu=np.zeros(N+4*SR);fx=mu.copy();vo=mu.copy();tt=lambda d:np.arange(int(d*SR))/SR;hz=lambda q:440*2**((q-69)/12)
 def put(b,x,t,g=1):

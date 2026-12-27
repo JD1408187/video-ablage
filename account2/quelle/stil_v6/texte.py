@@ -265,3 +265,16 @@ F['riese']=[('n','In dieser Stadt wohnen wir auf dem Bauch von einem Riesen.'),
 ('n','Er sagt: Endlich! Ich dachte, ihr schlaft. Ich wollte euch nicht wecken.'),
 ('n','Er war 300 Jahre wach. Ein Auge war immer offen. Hast du es gesehen?'),
 ('n','Folg mir für Teil 2. Denn jetzt muss er ganz dringend aufs Klo.')]
+
+F['schlange']=[('n','In dieser Stadt stehen alle in einer Schlange. Seit 80 Jahren.'),
+('n','Vorne gibt es etwas umsonst. Was, weiß keiner.'),
+('n','Der Mann da vorne hat hier geheiratet. Und sich scheiden lassen. Zwei Plätze weiter.'),
+('n','Die Reichen kaufen sich nach vorne.'),
+('n','Mein Nachbar nahm dafür einen Kredit auf. Er kam vier Meter weit.'),
+('n','Meine Oma steht nicht an. Sie verkauft uns Kaffee. Ihr gehört die halbe Stadt.'),
+('n','Ich heiße Ben. Meinen Platz habe ich geerbt.'),
+('n','Gestern wollte ich es wissen. Ich lief nach vorne. Zwei Tage lang.'),
+('n','Dann stand ich wieder hinter meinem Nachbarn.'),
+('n','Es gibt kein Vorne. Wir stehen im Kreis.'),
+('n','Ich habe es allen gesagt. Keiner ging.'),
+('n','Einer fragte nur: Ist dein Platz jetzt frei?')]
