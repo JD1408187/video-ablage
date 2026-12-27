@@ -54,3 +54,10 @@ Musik: immer der eigene Sound (`Eigen_2account`), Laenge 30 bis 40 s.
 - Farbe von Sirup/Schlamm: gruenen Anteil hoch halten (`#5c4110`), sonst zieht das Farbbild ins Blutrote.
 - `flimmer.py` schlaegt bei schnellen Szenen immer an. Dann vier Bilder im Abstand von 1 nebeneinander ansehen: laeuft die Form sauber weiter, ist es Bewegung, kein Flimmern.
 - Vor dem Rendern Blaetter bei .5 UND .9 pruefen (Figuren, die aus dem Bild laufen).
+
+### Riesenturm (aus „Wackelturm“)
+- `p6/s_turm.js`: `turm(k,raus)` mit `.set(neigung)` = biegsamer Hausturm (26 Lagen, gebackene Teile), `unten`/`oben` = gleiche Welt vom Boden oder vom Dach, `leine` = Waescheleine zwischen zwei Punkten, `insel`, `stein`, `ziegel` (fallende Teile), `bab` (Baby).
+- `p6/blatt.sh key anteil von bis [von bis]` = Szenenblatt, bricht bei Bau-Fehlern sofort ab.
+- Hochformat ist schmal: bei fov 52 passen auf 18 Einheiten Abstand nur rund 10 Einheiten Breite. Figuren innerhalb von x = -3.5 bis 3.5 halten.
+- Der Untertitel liegt bei etwa 71 % der Hoehe: Gesichter darueber legen.
+- Stimme nie gleichzeitig mit Szenenblaettern erzeugen, sonst reicht der Speicher nicht und die Stimme wird abgebrochen.

@@ -226,3 +226,17 @@ F['sirup']=[('n','In dieser Stadt kam die Flut nicht aus dem Meer. Sondern aus e
 ('n','Folg mir für mehr verrückte wahre Geschichten!'),
 ('n','Und wenn bei dir zu Hause mal was tropft:'),
 ('n','Bitte nicht einfach überstreichen.')]
+
+F['turm']=[('n','In dieser Stadt wohnen wir alle auf einem riesigen Wackelturm.'),
+('n','Für jedes neue Baby ziehen wir unten einen Stein raus und bauen oben ein Zimmer.'),
+('n','Fällt der Turm, fallen wir alle.'),
+('n','Mein Onkel wohnt ganz unten. Er darf niemals niesen.'),
+('n','Meine Oma wohnt ganz oben. Ihre Wäscheleine geht bis zum Nachbarturm.'),
+('n','Ich heiße Ben. Und gestern hat Mama Drillinge bekommen.'),
+('n','Drei Babys. Drei Steine.'),
+('n','Der erste geht leicht. Beim zweiten wackelt alles.'),
+('n','Den dritten ziehe ich. Ganz langsam. Fast geschafft.'),
+('n','Und dann muss mein Onkel niesen.'),
+('n','Der Turm kippt! Aber Oma hält die Wäscheleine fest und schreit: Zieht!'),
+('n','Alle ziehen. Und wir kippen genau gegen den Nachbarturm. Beide bleiben stehen!'),
+('n','Folg mir für Teil 2. Denn Mama ist wieder schwanger.')]
