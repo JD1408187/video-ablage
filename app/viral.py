@@ -37,6 +37,23 @@ for x, v in sorted(zahl.items(), key=lambda t: -t[1]):
     st = max([s for s in STUFEN if v >= s], default=0)
     if st > stand.get(x, 0): print(f"VIRAL: {v:,}".replace(",", ".") + f" Aufrufe @{x.split('/')[0]} https://www.tiktok.com/@{x.replace('/', '/video/')}")
     stand[x] = max(st, stand.get(x, 0))
+# Zahlen für die App: je Konto die 10 neuesten Videos, Likes usw. nur für die letzten 3 Tage
+def text(k):
+    s = subprocess.run(["curl", "-s", "-m", "20", "-A", UA, f"https://www.tiktok.com/embed/@{k}"], capture_output=True).stdout.decode("utf8", "ignore")
+    return {i: json.loads('"' + d + '"') for i, d in re.findall(r'"id":"(\d{15,})","desc":"((?:[^"\\]|\\.)*)"', s)}
+def einzeln(x):
+    k, i = x.split("/")
+    if time.time() - (int(i) >> 32) > 3 * 86400: return []
+    s = subprocess.run(["curl", "-s", "-m", "20", "-A", UA, f"https://www.tiktok.com/@{k}/video/{i}"], capture_output=True).stdout.decode("utf8", "ignore")
+    m, d = re.search(r'"statsV2":(\{[^}]*\})', s), re.search(r'"duration":(\d+)', s)
+    if not m: return []
+    w = json.loads(m[1]); return [int(w[n]) for n in ("diggCount", "commentCount", "shareCount")] + [int(d[1]) if d else 0]
+if not test:
+    with ThreadPoolExecutor(4) as ex:
+        texte = {i: t for d in ex.map(text, KONTEN) for i, t in d.items()}
+        liste = [f"{k}/{i}" for k, s in zip(KONTEN, seiten) for i, _ in s]
+        app = {x.split("/")[1]: [x.split("/")[0], zahl[x]] + ((w or [0, 0, 0, 0]) + [re.sub(r"\s+", " ", re.sub(r"#\S+", "", texte.get(x.split("/")[1], ""))).strip()[:60]]) for x, w in zip(liste, ex.map(einzeln, liste))}
+    if app: print("APP: " + json.dumps({"at": int(time.time() * 1000), "v": app}, ensure_ascii=False, separators=(",", ":")))
 grenze = time.time() - 14 * 86400
 stand = {x: s for x, s in stand.items() if (int(x.split("/")[1]) >> 32) > grenze}
 for k, s in zip(KONTEN, seiten):
