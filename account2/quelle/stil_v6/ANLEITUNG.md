@@ -85,3 +85,6 @@ Bilder und Animation sind gut, die Geschichten waren zu kindlich. Nachgezählt i
 - Thema für Erwachsene: Arbeit, Geld, Schulden, Amt, Chef, Gier, Nachbarn. Absurde Regel, völlig ernst erzählt.
 - Aufbau: Regel und Ziel der Stadt, Mann da vorne, so funktioniert es, die Reichen, der Nachbar, Oma, ich, alle auf einmal, nichts, wahre Lösung, Schlusssatz.
 - Weiter 30 bis 40 Sekunden.
+
+## Gemeinsame Bausteine
+`p6/stadt.js` enthaelt Figuren, Haeuser und Hilfen fuer alle Folgen. Als Vorlage fuer neue Folgen `s_amt.js`, `s_fliegen.js` und `s_gedanken.js` nehmen.
