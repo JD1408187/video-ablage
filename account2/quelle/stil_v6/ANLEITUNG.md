@@ -77,3 +77,11 @@ Zehn gemessene Regeln (Wortzahl, Satzlänge, Haken, Hinweis, Wende ...) und acht
 - `s_turmb.js`: Turm mit neuem Start. Nur die ersten 312 Bilder neu gerechnet und vorne eingesetzt.
 - `nach.sh key anteil von bis`: sparsames Kontrollblatt mit einem Prozess.
 - LatheGeometry: Punkte von außen nach innen, sonst ist die Fläche von oben unsichtbar.
+
+## Korrektur nach Rückmeldung (gilt vor allem Älteren)
+Bilder und Animation sind gut, die Geschichten waren zu kindlich. Nachgezählt in den 13 Vorlagen: "war die ganze Zeit im Bild" kommt nur in 3 vor, "Teil 2" in keiner.
+- Kein "Teil 2", kein alberner Kliffhänger (Klo, Schluckauf). Die Geschichte endet mit einer trockenen Schlusspointe.
+- Kein "Hast du es gesehen?" als Standard. Höchstens ganz selten.
+- Thema für Erwachsene: Arbeit, Geld, Schulden, Amt, Chef, Gier, Nachbarn. Absurde Regel, völlig ernst erzählt.
+- Aufbau: Regel und Ziel der Stadt, Mann da vorne, so funktioniert es, die Reichen, der Nachbar, Oma, ich, alle auf einmal, nichts, wahre Lösung, Schlusssatz.
+- Weiter 30 bis 40 Sekunden.
