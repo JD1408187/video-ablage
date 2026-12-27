@@ -96,3 +96,10 @@ Bilder und Animation sind gut, die Geschichten waren zu kindlich. Nachgezählt i
 - Hoechstens zwei lesbare Texte gleichzeitig; Blasen im Hintergrund nicht ueberlappen lassen.
 - Nicht zweimal hintereinander derselbe Platz mit hellem Gebaeude: pro Folge eigene Farbe und eigener Ort.
 - Staub, Schilder und andere Effekte in der Szenenmitte UND kurz vor Schluss ansehen, nicht nur bei .6.
+
+# PUNKTESTAND: unter 80 wird NICHT gepostet (Regel des Nutzers, 27.12.)
+`score/score.py <name>` bewertet 0-100. Geeicht an 13 viralen Vorbildern (9 davon 87-97), eigene Videos bis 27.12.: 51-75.
+- Schnitt, Tempo, Bewegung und Farbe sind bei uns laengst gleich wie bei den Vorbildern. Es fehlt an der Geschichte und am ersten Bild.
+- Bauplan fuer ueber 80: EIN Riesending + EIN Schatz oder Raetsel in 10 Sekunden, offen bis ins letzte Viertel; Alltagsding, das Oma/Tier frueh "falsch" benutzt (= Hinweis); alle auf einmal; "Nichts."; Ben findet es selbst; Aufloesung dreht den Anfang um; trockener letzter Satz.
+- Zuerst den TEXT bewerten (alles ausser E1-E3 und Messwerten), erst ab voller Story-Note bauen. Nach dem Rendern `messen.py` und das ganze Video neu bewerten.
+- Noten 0 / 0.5 / 1, im Zweifel die kleinere. Der Punktestand misst Aehnlichkeit mit viralen Videos, er sagt keine Aufrufe voraus. Nach 5 neuen Posts mit echten Zahlen nacheichen.
