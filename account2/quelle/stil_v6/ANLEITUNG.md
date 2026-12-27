@@ -103,3 +103,10 @@ Bilder und Animation sind gut, die Geschichten waren zu kindlich. Nachgezählt i
 - Bauplan fuer ueber 80: EIN Riesending + EIN Schatz oder Raetsel in 10 Sekunden, offen bis ins letzte Viertel; Alltagsding, das Oma/Tier frueh "falsch" benutzt (= Hinweis); alle auf einmal; "Nichts."; Ben findet es selbst; Aufloesung dreht den Anfang um; trockener letzter Satz.
 - Zuerst den TEXT bewerten (alles ausser E1-E3 und Messwerten), erst ab voller Story-Note bauen. Nach dem Rendern `messen.py` und das ganze Video neu bewerten.
 - Noten 0 / 0.5 / 1, im Zweifel die kleinere. Der Punktestand misst Aehnlichkeit mit viralen Videos, er sagt keine Aufrufe voraus. Nach 5 neuen Posts mit echten Zahlen nacheichen.
+
+## TITELBILD (Pflicht bei jedem Video)
+Wunsch des Nutzers (27.12., über den Main-Chat weitergegeben): eigenes, reizvolles Cover im Stil des Videos, nicht nur das erste Bild.
+1. Standbild ohne Untertitel: b_<key>.js und kt_<key>.json als <key>cov kopieren (words leer, lw leere Listen, abo 999), dann `node rk.js <key>cov prev n n+1 .7`.
+2. `Y=290 python cover/cover.py bild.jpg cover/<key>.png "WAS IST" "*HINTER" "DEM TOR?"` (Frage, höchstens 3 Zeilen, `*` = gelb).
+3. `bash cover/anhang.sh <key>` hängt es als letzte 3 Bilder an und nennt den Offset. Hochgeladen wird buf/<key>_c.mp4.
+4. Buffer: assets [{"video":{"id":"...","metadata":{"thumbnailOffset":<ms>}}}]
