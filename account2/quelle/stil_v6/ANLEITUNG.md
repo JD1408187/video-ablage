@@ -61,3 +61,19 @@ Musik: immer der eigene Sound (`Eigen_2account`), Laenge 30 bis 40 s.
 - Hochformat ist schmal: bei fov 52 passen auf 18 Einheiten Abstand nur rund 10 Einheiten Breite. Figuren innerhalb von x = -3.5 bis 3.5 halten.
 - Der Untertitel liegt bei etwa 71 % der Hoehe: Gesichter darueber legen.
 - Stimme nie gleichzeitig mit Szenenblaettern erzeugen, sonst reicht der Speicher nicht und die Stimme wird abgebrochen.
+
+## Lehren aus 13 Referenzvideos (Bauplan ab jetzt)
+- **Start:** Figur ganz nah bei etwas Alltäglichem, dann EINE Fahrt ohne Schnitt (1 bis 1,4 s) zurück, bis das absurde Riesen-Ding zu sehen ist. Erster Schnitt frühestens nach 2,5 bis 3 s. Danach Schnitte im Mittel alle 1,4 bis 1,9 s.
+- **Welt:** ein Material in Riesengröße, daneben winzige Häuser, Schilder, Wimpel, Leute, Wolken, Landschaft. Überall kleine Witze (Mütze, Loch im Socken, Schild am Bauchnabel).
+- **Ablauf:** Regel der Stadt, "Der Mann da vorne", "Ich heiße Ben", kurze Witze, Hinweis unauffällig zeigen, alles geht schief, Lösung war seit dem ersten Bild zu sehen, Frage an den Zuschauer, Teil 2.
+- Nur den Bauplan übernehmen, nie Figuren, Geschichten oder Musik der Vorlage. Kein Auftreten als deren Kanal.
+
+### Story-Tor (`v6/story.py <key> <8 Noten 0-3>`)
+Zehn gemessene Regeln (Wortzahl, Satzlänge, Haken, Hinweis, Wende ...) und acht ehrliche Noten. Unter 19 von 24 oder eine Null: VERWORFEN, neu schreiben. Erst danach Stimme und Szenen.
+
+### Neue Welten
+- `s_blase.js`: Stadt in einer Kaugummiblase. Fuge/Haut als eigener Shader (`haut`), Platzen über `l`.
+- `s_riese.js`: Dorf auf dem Bauch eines Riesen. `gesicht().set(links, rechts, mund, blickX, blickY)`.
+- `s_turmb.js`: Turm mit neuem Start. Nur die ersten 312 Bilder neu gerechnet und vorne eingesetzt.
+- `nach.sh key anteil von bis`: sparsames Kontrollblatt mit einem Prozess.
+- LatheGeometry: Punkte von außen nach innen, sonst ist die Fläche von oben unsichtbar.
