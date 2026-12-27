@@ -251,7 +251,7 @@ F['blase']=[('n','In dieser Stadt leben wir alle in einer riesigen Kaugummiblase
 ('n','Er erschreckt sich und rollt los. Genau auf die Wand zu.'),
 ('n','Peng! Wir fallen!'),
 ('n','Nur Oma bleibt ganz ruhig. Sie holt Luft. Und macht eine neue.'),
-('n','Die Blase war immer Omas Kaugummi. Hast du sie kauen sehen?'),
+('n','Die Blase war immer Omas Kaugummi. Hast du gesehen, wie sie kaut?'),
 ('n','Folg mir für Teil 2. Denn jetzt hat Oma Schluckauf.')]
 F['riese']=[('n','In dieser Stadt wohnen wir auf dem Bauch von einem Riesen.'),
 ('n','Er schläft seit 300 Jahren. Und keiner darf ihn wecken.'),
