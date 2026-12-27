@@ -88,3 +88,11 @@ Bilder und Animation sind gut, die Geschichten waren zu kindlich. Nachgezählt i
 
 ## Gemeinsame Bausteine
 `p6/stadt.js` enthaelt Figuren, Haeuser und Hilfen fuer alle Folgen. Als Vorlage fuer neue Folgen `s_amt.js`, `s_fliegen.js` und `s_gedanken.js` nehmen.
+
+## Pruefliste Einstieg (Ergebnis Design-Durchsicht 27.12.)
+- Schon das allererste Bild muss ohne Ton verstaendlich sein: die Besonderheit (Schweben, Blase, Uhr) sofort zeigen, nicht nur ein Gesicht.
+- Schilder und Blasen im ersten Bild ganz im Bild, nichts angeschnitten.
+- Wichtige Schilder nie hinter dem Untertitel (ca. 71 % Bildhoehe).
+- Hoechstens zwei lesbare Texte gleichzeitig; Blasen im Hintergrund nicht ueberlappen lassen.
+- Nicht zweimal hintereinander derselbe Platz mit hellem Gebaeude: pro Folge eigene Farbe und eigener Ort.
+- Staub, Schilder und andere Effekte in der Szenenmitte UND kurz vor Schluss ansehen, nicht nur bei .6.
