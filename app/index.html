@@ -328,8 +328,7 @@ function board(){
 const pc=$('plot'),px=pc.getContext('2d');
 const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=34}x.putImageData(d,0,0);return c})();
 const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k)),rgba=(c,a)=>`rgba(${c},${a})`;
-let sun=null;
-/* Die Kurve ist der Kamm einer Düne im Abendlicht, die Sonne steht hinter dem besten Tag. */
+/* Die Kurve ist der Kamm einer Düne im Streiflicht von links: helle Luvseite, dunkle Leeseite, keine Lichtquelle im Bild. */
 function paint(t){
   const W=pc.clientWidth,H2=pc.clientHeight,PW=$('days').clientWidth;if(!W||!PW)return;const Q=Math.min(2,devicePixelRatio||1);
   if(pc.width!==Math.round(W*Q)||pc.height!==Math.round(H2*Q)){pc.width=Math.round(W*Q);pc.height=Math.round(H2*Q)}
@@ -337,44 +336,44 @@ function paint(t){
   const N=cur.length,cw=PW/N,base=H2-30,amp=H2-92-120,move=!calm.matches;
   const dl=cur.slice(1).map((v,i)=>v-cur[i]),tg=cur.map((_,i)=>i&&i<N-1&&dl[i-1]*dl[i]>0?2*dl[i-1]*dl[i]/(dl[i-1]+dl[i]):0);
   const at=x=>{const g=Math.max(0,Math.min(N-1,x/cw-.5)),i=Math.min(N-2,Math.floor(g)),k=g-i,k2=k*k,k3=k2*k;return base-8-((2*k3-3*k2+1)*cur[i]+(k3-2*k2+k)*tg[i]+(3*k2-2*k3)*cur[i+1]+(k3-k2)*tg[i+1])*amp};
-  const gx=dragX??cw*(sel+.5);if(sx===null||!move)sx=gx;else{sv+=((gx-sx)*(dragX===null?190:900)-sv*(dragX===null?19:52))*dt;sx+=sv*dt}const sy=at(sx),reach=Math.max(70,cw*1.35);
-  const ys=[];for(let x=0;x<=W+3;x+=3){const k=clamp((x-PW+cw*.3)/((W-PW)*.55+cw*.3)),e=k*k*(3-2*k),y=at(x);ys.push(y+(base-8-y)*e)}
+  const gx=dragX??cw*(sel+.5);if(sx===null||!move)sx=gx;else{sv+=((gx-sx)*(dragX===null?190:900)-sv*(dragX===null?19:52))*dt;sx+=sv*dt}const sy=at(sx);
+  const ys=[];for(let x=0;x<=W+3;x+=3){const k=clamp((x-PW+cw*.3)/((W-PW)*.22+cw*.3)),e=k*k*(3-2*k),y=at(x);ys.push(y+(base-8-y)*e)}
   const ridge=(o=0,w=0)=>{px.beginPath();ys.forEach((y,i)=>px[i?'lineTo':'moveTo'](i*3,y+o+(w?Math.sin(i*.11+o*.7)*w:0)))};
-  const best_=top1>=0&&cur[top1]>.05,to=best_?cw*(top1+.5):S.range==='life'?PW*.86:PW*.5;sun=sun===null||!move?to:sun+(to-sun)*Math.min(1,dt*4);const sY=best_?at(sun)-3:base-2;
-  /* Himmel: Lichthof und Sonnenscheibe */
-  let g=px.createRadialGradient(sun,sY,0,sun,sY,Math.min(230,W*.5,Math.max(130,sY)));g.addColorStop(0,'#ffd9a0c0');g.addColorStop(.16,'#ffb87880');g.addColorStop(.5,'#ef93692e');g.addColorStop(1,'#ef936900');px.fillStyle=g;px.fillRect(0,0,W,H2);
-  if(best_){g=px.createRadialGradient(sun,sY,0,sun,sY,20);g.addColorStop(0,'#fffaf0');g.addColorStop(.72,'#ffe3b0');g.addColorStop(.86,'#ffcf8ccc');g.addColorStop(1,'#ffc07a00');px.fillStyle=g;px.beginPath();px.arc(sun,sY,20,0,7);px.fill()}
+  /* Himmel: breites Abendglühen am Horizont, ohne hellen Punkt */
+  let g=px.createLinearGradient(0,base-amp*.95,0,base);g.addColorStop(0,'#d98f7800');g.addColorStop(.55,'#d98f7824');g.addColorStop(1,'#eda07c5c');px.fillStyle=g;px.fillRect(0,0,W,base);
   /* ferne Dünen im Dunst */
   for(const[h,f,c,p]of[[44,.011,'#8d626b8c',.05],[24,.017,'#6a4a59b8',.1]]){px.fillStyle=c;px.beginPath();px.moveTo(0,H2);for(let x=0;x<=W+4;x+=4)px.lineTo(x,base-h*(.55+.45*Math.sin((x+sx*p)*f+h)));px.lineTo(W,H2);px.fill()}
   /* Düne: Schatten, Licht nach Neigung zur Sonne, Sandrippen, Körnung */
   px.save();ridge();px.lineTo(W+3,H2);px.lineTo(0,H2);px.closePath();px.clip();
-  g=px.createLinearGradient(0,base-amp,0,H2);g.addColorStop(0,'#7b4f50');g.addColorStop(.45,'#55383f');g.addColorStop(.82,'#2c2029');g.addColorStop(1,'#17131c');px.fillStyle=g;px.fillRect(0,0,W,H2);
-  const lit=px.createLinearGradient(0,0,W,0),rim=px.createLinearGradient(0,0,W,0);
-  for(let n=0;n<=36;n++){const x=W*n/36,s=Math.max(-1.6,Math.min(1.6,(at(x+4)-at(x-4))/8)),d=Math.max(-1,Math.min(1,(sun-x)/40)),near=Math.exp(-Math.abs(x-sun)/95),q=clamp(.2+s*d*.55+near*.55);
-    lit.addColorStop(n/36,rgba(mix([176,104,84],[255,196,130],near),.05+q*.2));rim.addColorStop(n/36,rgba(mix([236,190,170],[255,240,208],near),.5+q*.5))}
-  px.strokeStyle=lit;for(const w of[14,34,64,104,160]){px.lineWidth=w;ridge();px.stroke()}
-  px.lineWidth=1;for(let o=11,k=0;o<150;o+=9+k*1.6,k++){px.strokeStyle=`rgba(20,10,16,${.17-k*.012})`;ridge(o,1.6);px.stroke();px.strokeStyle=`rgba(255,214,176,${.085-k*.006})`;ridge(o+1.4,1.6);px.stroke()}
+  g=px.createLinearGradient(0,base-amp,0,H2);g.addColorStop(0,'#d99a72');g.addColorStop(.35,'#b0715a');g.addColorStop(.7,'#6a4148');g.addColorStop(1,'#231a24');px.fillStyle=g;px.fillRect(0,0,W,H2);
+  /* Rippen folgen dem Kamm und werden nach unten weiter */
+  px.lineWidth=1;for(let o=9,k=0;o<amp+20;o+=6+k*.75,k++){const a=Math.max(0,1-o/(amp+20));px.strokeStyle=`rgba(58,26,30,${.2*a})`;ridge(o,1.5+k*.12);px.stroke();px.strokeStyle=`rgba(255,220,184,${.13*a})`;ridge(o+1.3,1.5+k*.12);px.stroke()}
+  /* Leeseite: von jedem Gipfel läuft ein geschwungener Grat nach unten, rechts davon liegt Schatten */
+  const Y=x=>ys[Math.max(0,Math.min(ys.length-1,Math.round(x/3)))];
+  for(let i=0;i<N;i++){const nx=i<N-1?cur[i+1]:0,a=clamp((cur[i]-nx)/.14)*clamp((cur[i]-.03)/.08);if(a<.02||i&&cur[i]<cur[i-1]-.004)continue;
+    let v=i+1;while(v<N-1&&cur[v+1]<cur[v]-.004)v++;const xp=cw*(i+.5),yp=Y(xp),xv=v<N?cw*(v+.5):W+4,h=H2-yp,w=Math.min(cw*.9,h*.34),end=xv+w*.5;
+    px.beginPath();px.moveTo(xp,yp-3);for(let x=xp;x<=xv;x+=3)px.lineTo(x,Y(x)-3);px.quadraticCurveTo(xv+w*.1,H2-h*.12,end,H2);px.lineTo(xp-w*.1,H2);
+    px.bezierCurveTo(xp+w*.55,yp+h*.78,xp-w*.62,yp+h*.5,xp+w*.08,yp+h*.24);px.quadraticCurveTo(xp+w*.2,yp+h*.1,xp,yp-3);px.closePath();
+    g=px.createLinearGradient(xp-w*.3,0,end,0);g.addColorStop(0,`rgba(38,20,40,${.86*a})`);g.addColorStop(.45,`rgba(52,28,48,${.72*a})`);g.addColorStop(1,`rgba(70,40,56,${.12*a})`);px.fillStyle=g;px.fill()}
+  /* Luft: Tiefe verliert sich im Dunst */
+  g=px.createLinearGradient(0,base-amp*.5,0,H2);g.addColorStop(0,'#17131c00');g.addColorStop(1,'#17131cb0');px.fillStyle=g;px.fillRect(0,0,W,H2);
   px.globalCompositeOperation='overlay';px.fillStyle=px.createPattern(grain,'repeat');px.fillRect(0,0,W,H2);px.restore();
   g=px.createLinearGradient(0,H2-34,0,H2);g.addColorStop(0,'#17131c00');g.addColorStop(1,'#17131c');px.fillStyle=g;px.fillRect(0,H2-34,W,34);
   /* Dunst zieht über den Boden */
   if(move)for(const[v,y,a,o]of[[34e3,20,.13,0],[47e3,38,.09,.5]]){const c=((t/v+o)%1)*(W+400)-200;px.save();px.translate(c,base-y);px.scale(1,.13);g=px.createRadialGradient(0,0,0,0,0,190);g.addColorStop(0,`rgba(244,206,186,${a})`);g.addColorStop(1,'rgba(244,206,186,0)');px.fillStyle=g;px.fillRect(-190,-190,380,380);px.restore()}
   /* Kamm */
-  px.lineCap='round';px.lineJoin='round';px.strokeStyle=rim;px.lineWidth=1.8;ridge();px.stroke();
-  g=px.createLinearGradient(sx-reach,0,sx+reach,0);g.addColorStop(0,'#fff0');g.addColorStop(.35,'#fffc');g.addColorStop(.65,'#fffc');g.addColorStop(1,'#fff0');px.strokeStyle=g;px.lineWidth=2.2;ridge();px.stroke();
-  if(best_&&top1!==sel){const l=at(cw*(top1+.5)),bx=Math.max(48,Math.min(W-48,cw*(top1+.5)));px.fillStyle='#ffe2b0';px.font='600 13px "Inter Tight",sans-serif';px.textAlign='center';px.fillText(best(),bx,l-32)}
-  px.strokeStyle='#ffffffb0';px.lineWidth=1.4;px.setLineDash([.1,5]);px.beginPath();px.moveTo(sx,sy+20);px.lineTo(sx,H2-4);px.stroke();px.setLineDash([]);
-  if(move){const k=t/2800%1;px.strokeStyle=`rgba(255,255,255,${.35*(1-k)**2})`;px.lineWidth=1.2;px.beginPath();px.arc(sx,sy,18+k*20,0,7);px.stroke()}
-  /* Glas-Marker */
-  g=px.createRadialGradient(sx-6,sy-8,1,sx,sy,18);g.addColorStop(0,'#ffffff80');g.addColorStop(.5,'#ffffff30');g.addColorStop(1,'#ffffff1c');px.fillStyle=g;px.strokeStyle='#ffffffb8';px.lineWidth=1.1;px.beginPath();px.arc(sx,sy,18,0,7);px.fill();px.stroke();
-  px.fillStyle='#fff';px.beginPath();px.arc(sx,sy,4,0,7);px.fill()}
+  px.lineCap='round';px.lineJoin='round';g=px.createLinearGradient(0,base-amp,0,base);g.addColorStop(0,'#ffe9d2');g.addColorStop(1,'#e5b39a90');px.strokeStyle=g;px.lineWidth=1.8;ridge();px.stroke();
+  px.strokeStyle='#ffffff80';px.lineWidth=1.4;px.setLineDash([.1,5]);px.beginPath();px.moveTo(sx,sy+14);px.lineTo(sx,H2-4);px.stroke();px.setLineDash([]);
+  /* Marker: ruhiger Ring auf dem Kamm */
+  px.fillStyle='#1a1520d9';px.strokeStyle='#fff';px.lineWidth=2;px.beginPath();px.arc(sx,sy,8,0,7);px.fill();px.stroke()}
 let last=0;const loop=t=>{requestAnimationFrame(loop);if(view!=='start'||calm.matches||$('sheet').open){last=t;return}dt=Math.min(.032,(t-last)/1e3);last=t;
   for(let i=0;i<cur.length;i++){vel[i]+=((tar[i]-cur[i])*95-vel[i]*13)*dt;cur[i]=Math.max(-.03,cur[i]+vel[i]*dt)}const b=pc.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight)paint(t)};
 const best=()=>({week:'Bester Tag',month:'Beste Woche',year:'Bester Monat'}[S.range]||'');
 const choose=i=>{if(i===sel&&touched)return;sel=i;touched=true;board()};
 
 /* ---------- Besonderheiten: höchstens ein Hinweis pro Video ---------- */
-function spec(p){if(!p.ok)return null;const v=S.posts.filter(x=>x.ok&&x.ch===p.ch).map(x=>x.views).sort((a,b)=>a-b);if(v.length>4){const m=v[v.length>>1];
-    if(p.views>=1e4)return['Viral','red'];if(p.views===v.at(-1))return['Rekord','gold'];if(p.views>=m*3)return[`${nf(p.views/m)}× mehr als üblich`,'red']}
+function spec(p){if(!p.ok)return null;const v=S.posts.filter(x=>x.ok&&x.ch===p.ch).map(x=>x.views).sort((a,b)=>a-b);if(p.views>=1e4)return['Viral','red'];if(v.length>4){const m=v[v.length>>1];
+    if(p.views===v.at(-1))return['Rekord','gold'];if(p.views>=m*3)return[`${nf(p.views/m)}× mehr als üblich`,'red']}
   return p.views>=100&&p.eng>=10?['Starke Interaktion','pink']:p.avg>=20?['Lange geschaut','cyan']:null}
 const chip=x=>x?`<span class="tagc" style="--h:var(--${x[1]})">${x[0]}</span>`:'';
 function special(){const a=done(),top=f=>a.reduce((b,p)=>!b||f(p)>f(b)?p:b,null),o=[];
@@ -400,7 +399,7 @@ function scores(){for(const b of $('sort').children)b.setAttribute('aria-pressed
   const w=vis().filter(p=>p.status==='sent'&&!p.ok).sort((x,y)=>y.sent-x.sent);
   for(const b of $('look').children)b.setAttribute('aria-pressed',b.dataset.l===S.look);
   const mx=Math.max(1,...done().map(p=>p.views)),L=S.look==='list';$('list').className=L?'ls':'';$('ph').textContent=done().length?`${done().length} Videos mit zusammen ${nf(sumOf(done(),p=>p.views))} Aufrufen, dahinter meine Einschätzung.`:'';document.querySelector('.key').hidden=L;
-  $('list').innerHTML=ranked().slice(0,200).map(p=>L?`<button class="lr" data-id="${esc(p.id)}">${thumb(p)}<span class="ti"><span class="t">${esc(p.title)}</span><span class="m">${tag(p)}, ${dm(p.sent)}${Date.now()-p.sent<2*DAY?', vorläufig':''}</span></span><span class="vw"><b>${nf(p.views)}</b> <span class="m">Aufrufe</span><u><i style="width:${Math.max(2,p.views/mx*100)}%;background:${chan(p.ch).col}"></i></u></span>${says(p)}</button>`:`<button class="cv${spec(p)?' sp1':''}" style="--h:var(--${spec(p)?.[1]||'mute'})" data-id="${esc(p.id)}"><div class="r"><span class="t">${esc(p.title)}</span>${figure(p.s.sum)}</div>${orb(p)}${chip(spec(p))}<span><b>${nf(p.views)}</b> Aufrufe</span><span class="m">${tag(p)}</span><span class="m">${dm(p.sent)}${Date.now()-p.sent<2*DAY?', vorläufig':''}</span></button>`).join('')||'<p class="none">Noch keine Messwerte für diese Auswahl.</p>';
+  $('list').innerHTML=ranked().slice(0,200).map(p=>L?`<button class="lr" data-id="${esc(p.id)}">${thumb(p)}<span class="ti"><span class="t">${esc(p.title)}</span><span class="m">${tag(p)}, ${dm(p.sent)}${Date.now()-p.sent<2*DAY?', vorläufig':''}</span>${p.views>=1e4?chip(spec(p)):''}</span><span class="vw"><b>${nf(p.views)}</b> <span class="m">Aufrufe</span><u><i style="width:${Math.max(2,p.views/mx*100)}%;background:${chan(p.ch).col}"></i></u></span>${says(p)}</button>`:`<button class="cv${spec(p)?' sp1':''}" style="--h:var(--${spec(p)?.[1]||'mute'})" data-id="${esc(p.id)}"><div class="r"><span class="t">${esc(p.title)}</span>${figure(p.s.sum)}</div>${orb(p)}${chip(spec(p))}<span><b>${nf(p.views)}</b> Aufrufe</span><span class="m">${tag(p)}</span><span class="m">${dm(p.sent)}${Date.now()-p.sent<2*DAY?', vorläufig':''}</span></button>`).join('')||'<p class="none">Noch keine Messwerte für diese Auswahl.</p>';
   $('wait').hidden=!w.length;$('wait').firstElementChild.textContent=(w.length===1?'1 Video wartet':w.length+' Videos warten')+' noch auf Messwerte';
   $('wait').lastElementChild.innerHTML=w.map(p=>`<li><div class="t">${esc(p.title)}</div><div class="m">${tag(p)}, hochgeladen ${dm(p.sent)} ${hm(p.sent)}</div></li>`).join('')}
 
