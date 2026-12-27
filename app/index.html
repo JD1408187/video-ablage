@@ -97,7 +97,7 @@ main{view-transition-name:main}
 .ph{background:radial-gradient(circle,#fff 1.1px,#0000 1.5px) 50% 50%/7px 7px,#101218!important;box-shadow:inset 0 0 0 1px #ffffff1f}.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 70% at 12% 0,#101218 46%,#10121800 100%),radial-gradient(120% 60% at 90% 108%,#101218 40%,#10121800 100%)}
 .th{position:relative;flex:none;overflow:hidden;background:#1f2530;color:#fff}.th img{width:100%;height:100%;object-fit:cover;display:block}.th svg{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;padding:13px;border-radius:50%;background:#11131b94;fill:currentColor}
 .nx .th{width:100%;aspect-ratio:4/5;border-radius:22px;margin:10px 0 8px}.tl .th{width:54px;height:76px;border-radius:14px}.tl .th svg{width:26px;height:26px;margin:-13px;padding:7px}
-.vid{margin:10px auto 22px!important;width:fit-content;border-radius:26px;overflow:hidden;background:#11131b}.vid img{display:block;max-height:min(38dvh,360px);max-width:100%;width:auto}.vid.wide video{height:auto;width:min(100%,620px);aspect-ratio:16/9}.vid.ph{position:relative;width:180px;height:225px}.vid video{display:block;height:min(56dvh,560px);aspect-ratio:9/16;max-width:100%}
+.vid .ld{position:absolute;inset:auto 0 0;padding:14px;text-align:center;font-size:15px;color:#fff;text-shadow:0 1px 8px #000;pointer-events:none}.th .bl{display:none}.cx .th.wd img{object-fit:contain!important;position:relative;width:100%!important;margin:0!important;transform:none!important}#deck~.pd{margin-top:44px}.cx .th.wd .bl{display:block;inset:0;height:auto;z-index:0}.vid{position:relative;margin:10px auto 22px!important;width:fit-content;border-radius:26px;overflow:hidden;background:#11131b}.vid img{display:block;max-height:min(38dvh,360px);max-width:100%;width:auto}.vid.wide video{height:auto;width:min(100%,620px);aspect-ratio:16/9}.vid.ph{position:relative;width:180px;height:225px}.vid video{display:block;height:min(56dvh,560px);aspect-ratio:9/16;max-width:100%}
 .head{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;margin:6px 0 24px}
 .how{max-width:62ch;color:var(--mute);margin-top:12px}
 .key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}.key span{display:flex;align-items:center;gap:9px;font-size:14px}
@@ -256,7 +256,7 @@ const norm=n=>{
     dur:(n.assets?.[0]?.video?.durationMs||0)/1000,views:m.views||0,likes:m.reactions||0,com:m.comments||0,sh:m.shares||0,eng:m.engagementRate||0,avg:m.averageTimeWatched||0};
   /* Werte, die vor dem Upload erhoben wurden, sind keine echten Nullen. */
   if(!p.title){const d=sent||p.due;p.title='Video vom '+d.toLocaleDateString('de-DE',{weekday:'long'})+', '+hm(d)+' Uhr'}
-  p.ok=n.status==='sent'&&sent&&p.views>0&&new Date(n.metricsUpdatedAt)>sent;
+  p.dr=n.status==='draft';p.ok=n.status==='sent'&&sent&&p.views>0&&new Date(n.metricsUpdatedAt)>sent;
   if(p.ok)p.s=score(p);
   return p};
 
@@ -296,7 +296,7 @@ const src=p=>`media/${esc(p.asset)}.jpg`,bl=p=>pic(p)?(soft(p),`<i class="bl" da
 const softS=new Set(),softC=document.head.appendChild(document.createElement('style'));function soft(p){if(softS.has(p.asset))return;softS.add(p.asset);const m=new Image;m.onload=()=>{let c=null;const st=(o,w,h)=>{const n=document.createElement('canvas');n.width=w;n.height=h;const x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(o,0,0,w,h);return[n,x]};let o=m;for(const w of[80,40,20,10])[o,c]=st(o,w,w*1.8);const d=c.getImageData(0,0,10,18),a=d.data;for(let i=0;i<a.length;i+=4){const l=a[i]*.3+a[i+1]*.59+a[i+2]*.11;for(let k=0;k<3;k++)a[i+k]=(l+(a[i+k]-l)*1.25)*.43}c.putImageData(d,0,0);for(const w of[20,40,80])[o]=st(o,w,w*1.8);softC.append(`[data-b="${CSS.escape(p.asset)}"]{background-image:url(${o.toDataURL('image/jpeg',.86)})}`)};m.src=src(p)}
 /* Licht hinter der ganzen Seite, immer aus dem Bild, das gerade im Mittelpunkt steht */
 let lamp='',lampI=0;function glow(p){const u=p&&pic(p)?p.asset:'';if(u===lamp)return;lamp=u;if(u)soft(p);const a=$('amb').children;lampI^=1;a[lampI].dataset.b=u;a[lampI].style.opacity=u?1:0;a[lampI^1].style.opacity=0}
-const pic=p=>has(p)||pics.has(p.asset),thumb=p=>pic(p)?`<div class="th"><img src="media/${esc(p.asset)}.jpg" alt="" loading="lazy">${has(p)?'<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>':''}</div>`:'<div class="th ph"></div>';
+const pic=p=>has(p)||pics.has(p.asset),thumb=p=>pic(p)?`<div class="th${wide.has(p.asset)?' wd':''}">${wide.has(p.asset)?bl(p):''}<img src="media/${esc(p.asset)}.jpg" alt="" loading="lazy">${has(p)?'<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>':''}</div>`:'<div class="th ph"></div>';
 const until=d=>{if(d<=Date.now())return'wird hochgeladen';const m=Math.max(0,Math.ceil((d-Date.now())/6e4)),h=Math.floor(m/60);return h>47?`in ${Math.floor(h/24)} Tagen`:h?`in ${h} Std. ${m%60} Min.`:`in ${m} Min.`};
 const dayName=d=>{const n=new Date(),t=new Date();t.setDate(n.getDate()+1);return d.toDateString()===n.toDateString()?'Heute':d.toDateString()===t.toDateString()?'Morgen':d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'short'})};
 
@@ -609,10 +609,10 @@ function special(){const a=done(),top=f=>a.reduce((b,p)=>!b||f(p)>f(b)?p:b,null)
   $('his').hidden=!o.length;$('hi').innerHTML=o.map(([h,n,v,m,p])=>`<button class="hi" style="--h:var(--${h})" ${p?`data-id="${esc(p.id)}"`:'data-go="konten"'}>${p?bl(p)+thumb(p):''}<span>${n}</span>${figure(v)}<span class="m">${m}</span></button>`).join('')}
 
 /* ---------- Geplant ---------- */
-const card=(p,l)=>`<button class="nx" data-id="${esc(p.id)}">${bl(p)}<div class="r"><span>${l}</span>${figure(hm(p.due))}</div>${thumb(p)}${p.status==='error'?'<span class="bad">Upload fehlgeschlagen</span>':`<span class="cd" data-due="${+p.due}">${until(p.due)}</span>`}<span class="t">${esc(p.title)}</span><span class="m">${tag(p)}</span></button>`;
+const card=(p,l)=>`<button class="nx" data-id="${esc(p.id)}">${bl(p)}<div class="r"><span>${l}</span>${figure(hm(p.due))}</div>${thumb(p)}${p.status==='error'?'<span class="bad">Upload fehlgeschlagen</span>':p.dr?`<span class="m">Entwurf, ${dayName(p.due)}</span>`:`<span class="cd" data-due="${+p.due}">${until(p.due)}</span>`}<span class="t">${esc(p.title)}</span><span class="m">${tag(p)}</span></button>`;
 function rail(){if(!S.posts)return;const q=ahead(),r=$('rail'),x=r.scrollLeft;
   r.innerHTML=q.map(p=>card(p,dayName(p.due))).join('')||'<p class="none">Plane in Buffer ein Video, dann erscheint es hier mit Countdown.</p>';r.scrollLeft=x}
-function queue(){if(!S.posts)return;const q=coming(),bad=vis().filter(p=>p.status==='error'),n=ahead()[0];
+function queue(){if(!S.posts)return;const q=coming(),bad=vis().filter(p=>p.status==='error'),dr=vis().filter(p=>p.dr&&p.due>Date.now()).sort((a,b)=>a.due-b.due),n=ahead()[0];
   $('qh').textContent=q.length?`${q.length===1?'1 Video ist':q.length+' Videos sind'} startklar.`:'';
   const g=new Map();for(const p of q){const k=dayName(p.due);g.has(k)||g.set(k,[]);g.get(k).push(p)}
   const at={};for(const e of $('queue').querySelectorAll('.rail'))at[e.dataset.k]=e.scrollLeft;
@@ -621,7 +621,7 @@ function queue(){if(!S.posts)return;const q=coming(),bad=vis().filter(p=>p.statu
   const html=(bad.length?box('Braucht deine Hilfe',bad):'')+(flat.length?`<div id="deck"><div class="cn"><b id="cdn" class="fig"></b><span id="cdl" class="m"></span></div>
     <div class="tr" id="tr" aria-hidden="true">${flat.map(([k,p],i)=>`<i${!i||flat[i-1][0]!==k?' class="d"':''}></i>`).join('')}<u></u></div>
     <div class="cf" tabindex="0" aria-label="Geplante Videos">${flat.map(([k,p])=>`<button class="cx" data-id="${esc(p.id)}" data-day="${k}" data-at="${+p.due}"><div class="ci">${thumb(p)}<div class="ov"><div class="r"><span>${k}</span><b>${hm(p.due)}</b></div><div><span class="t">${esc(p.title)}</span><span class="m">${tag(p)}${p.dur?`, ${Math.round(p.dur)} s`:''}</span></div></div></div></button>`).join('')}</div>
-    <div class="seg dy">${days.map(([k,a])=>`<button data-k="${k}">${k}<span>${a.length}</span></button>`).join('')}</div></div>`:'<p class="none">Plane in Buffer ein Video, dann erscheint es hier.</p>');
+    <div class="seg dy">${days.map(([k,a])=>`<button data-k="${k}">${k}<span>${a.length}</span></button>`).join('')}</div></div>`:'<p class="none">Plane in Buffer ein Video, dann erscheint es hier.</p>')+(dr.length?box('Entwürfe, gehen so nicht online',dr):'');
   if($('queue')._h!==html){$('queue')._h=html;$('queue').innerHTML=html;for(const e of $('queue').querySelectorAll('.rail'))e.scrollLeft=at[e.dataset.k]||0;mount(id)}}
 /* Karten stehen im Raum: die mittlere vorn, die anderen drehen sich weg. Uhr, Licht und Zeitleiste folgen der mittleren */
 const two=n=>String(n).padStart(2,'0');
@@ -633,12 +633,12 @@ function light(){if(!S.posts)return;const by=id=>S.posts.find(p=>p.id===id),a=do
   if(view==='start'){const r=$('rail'),R=r?.getBoundingClientRect();if(R&&R.top<innerHeight*.75&&R.bottom>0){const c=[...r.children].reduce((b,e)=>{const q=Math.abs(e.getBoundingClientRect().left-R.left-16);return!b||q<b[0]?[q,e]:b},null);if(c?.[1].dataset?.id)return glow(by(c[1].dataset.id))}return glow(ahead().find(pic)||top)}
   glow(view==='ideen'?[...a].sort((x,y)=>y.eng-x.eng).find(pic)||top:top)}
 {let q=0;const f=()=>{if(!q)q=setTimeout(()=>{q=0;light()},140)};addEventListener('scroll',f,{passive:true,capture:true})}
-function mount(id){deck=null;const d=$('deck');if(!d)return;const f=d.querySelector('.cf'),C=[...f.children],N=C.length,tr=$('tr'),T=[...tr.querySelectorAll('i')];let cur=-1,q=0;
+let vor=0;function mount(id){deck=null;const d=$('deck');if(!d)return;const f=d.querySelector('.cf'),C=[...f.children],N=C.length,tr=$('tr'),T=[...tr.querySelectorAll('i')];let cur=-1,q=0;
   const mid=i=>C[i].offsetLeft+C[i].offsetWidth/2-f.clientWidth/2,pose=()=>{q=0;if(!f.clientWidth)return;const w=C[0].offsetWidth,x=f.scrollLeft;let b=0,bd=1e9;
     C.forEach((c,i)=>{const o=(mid(i)-x)/w,a=Math.abs(o);if(a<bd){bd=a;b=i}const k=Math.max(-1.6,Math.min(1.6,o)),e=c.firstElementChild;if(a>3.4){e.style.visibility='hidden';return}e.style.visibility='';
       e.style.transform=calm.matches?'':`perspective(900px) translate3d(${-k*w*.17}px,${Math.min(a,2)*9}px,${-Math.min(a,2.2)*150}px) rotateY(${-k*34}deg)`;e.style.setProperty('--dim',Math.min(.72,a*.42));e.firstElementChild.style.setProperty('--px',`${-k*22}px`);c.style.zIndex=20-Math.round(a*4)});
     const p=N>1?Math.max(0,Math.min(1,(x-mid(0))/(mid(N-1)-mid(0)))):.5,g=p*(N-1);T.forEach((t,i)=>t.style.setProperty('--n',Math.max(0,1-Math.abs(i-g)/2.4)));tr.lastElementChild.style.left=(g+.5)/N*100+'%';
-    if(b!==cur){cur=b;const c=C[b];d.dataset.at=c.dataset.id;C.forEach((e,i)=>e.classList.toggle('on',i===b));for(const s of d.querySelectorAll('.dy button'))s.setAttribute('aria-pressed',s.dataset.k===c.dataset.day);light();clock()}};
+    if(b!==cur){cur=b;const c=C[b];d.dataset.at=c.dataset.id;C.forEach((e,i)=>e.classList.toggle('on',i===b));for(const s of d.querySelectorAll('.dy button'))s.setAttribute('aria-pressed',s.dataset.k===c.dataset.day);light();clock();clearTimeout(vor);if(view==='plan')vor=setTimeout(()=>{const p=S.posts.find(p=>p.id===c.dataset.id);if(p&&has(p)&&view==='plan'&&!navigator.connection?.saveData)film(p).catch(()=>{})},500)}};
   const ask=()=>{if(!q)q=requestAnimationFrame(pose)};f.addEventListener('scroll',ask,{passive:true});
   const go=(i,s)=>f.scrollTo({left:mid(i),behavior:s&&!calm.matches?'smooth':'instant'});
   /* erster Tipp holt eine seitliche Karte nach vorn, die mittlere öffnet das Video */
@@ -726,16 +726,19 @@ function ideas(){const a=notes(),li=(n,tick)=>`<li class="${n.ok?'off':''}">${ti
 
 /* ---------- Detail-Karte ---------- */
 const sheet=$('sheet');let open=null,ring=[];
+/* Filme werden ganz geladen und dann aus dem Speicher abgespielt: so starten sie auch auf dem iPhone sicher. Die vordere Karte im Plan lädt schon vor */
+const films=new Map();function film(p,say){let f=films.get(p.asset);if(!f){f={say:[]};films.set(p.asset,f);f.p=(async()=>{const r=await fetch(`media/${p.asset}.mp4`);if(!r.ok)throw Error(r.status);const n=+r.headers.get('content-length')||0;if(!r.body?.getReader)return URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}));const R=r.body.getReader(),B=[];let g=0;for(;;){const{done,value}=await R.read();if(done)break;B.push(value);g+=value.length;const q=n>g?Math.round(g/n*100):0;f.say.forEach(s=>s(q))}return URL.createObjectURL(new Blob(B,{type:'video/mp4'}))})();f.p.catch(()=>films.delete(p.asset));
+  while(films.size>6){const[k,o]=films.entries().next().value;films.delete(k);o.p.then(u=>setTimeout(()=>URL.revokeObjectURL(u),6e4)).catch(()=>{})}}if(say){f.say.push(say);say(0)}return f.p}
 function fill(){const p=S.posts?.find(x=>x.id===open);if(!p)return;const i=ring.indexOf(open),u=p.sent&&link(p),st=(v,n)=>`<div><b>${v}</b><span class="m">${n}</span></div>`;
   $('sp').disabled=i<1;$('sn').disabled=i<0||i>=ring.length-1;
   const so=$('so'),sig=p.id+has(p)+pic(p);
   if(so._s!==sig){so._s=sig;so.innerHTML='';so.className=pic(p)?'vid'+(wide.has(p.asset)?' wide':''):'vid ph';
-    if(has(p)){const v=document.createElement('video');Object.assign(v,{controls:true,playsInline:true,preload:'metadata',poster:`media/${p.asset}.jpg`,src:`media/${p.asset}.mp4`});v.setAttribute('aria-label','Video abspielen');so.append(v)}else if(pic(p)){const v=new Image;v.alt='';v.src=`media/${p.asset}.jpg`;so.append(v)}}
+    if(has(p)){const v=document.createElement('video');Object.assign(v,{controls:true,playsInline:true,preload:'metadata',poster:`media/${p.asset}.jpg`});v.setAttribute('aria-label','Video abspielen');const l=document.createElement('div');l.className='ld';so.append(v,l);film(p,x=>{l.textContent=x?`Lädt ${x} %`:'Lädt'}).then(u=>{l.remove();if(v.isConnected){v.src=u;v.play().catch(()=>{})}}).catch(()=>{l.remove();v.src=`media/${p.asset}.mp4`})}else if(pic(p)){const v=new Image;v.alt='';v.src=`media/${p.asset}.jpg`;so.append(v)}}
   glow(p);$('sl').innerHTML=bl(p);$('sb').innerHTML=`<p class="t">${esc(p.title)}</p><p class="m" style="margin-top:8px">${tag(p)}, ${dayName(p.sent||p.due)} ${hm(p.sent||p.due)} Uhr</p>${chip(spec(p))}`+(p.ok?`<div class="big">${figure(p.s.sum)}<span>von 100 Punkten${Date.now()-p.sent<2*DAY?', vorläufig':''}</span></div>${part('Aufrufe',p.s.a,60,p.s.a+' / 60')}${part('Sehdauer',p.s.b,25,p.avg?p.s.b+' / 25':'folgt')}${part('Interaktion',p.s.c,15,p.s.c+' / 15')}<div class="st">${st(nf(p.views),'Aufrufe')}${st(nf(p.likes),'Likes')}${st(nf(p.com),'Kommentare')}${st(nf(p.sh),'Geteilt')}${st(p.avg?nf(p.avg,1)+' s':'folgt','Ø gesehen')}${st(p.dur?Math.round(p.dur)+' s':'–','Videolänge')}</div>${says(p)}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">Auf TikTok ansehen</a>`:''}`
-   :p.status==='error'?'<p class="bad" style="margin-top:20px">Der Upload ist fehlgeschlagen. Öffne Buffer und starte ihn neu.</p>':`<div class="big">${figure(hm(p.due))}<span class="cd" data-due="${+p.due}">${until(p.due)}</span></div><div class="st">${st(p.dur?Math.round(p.dur)+' s':'–','Videolänge')}</div>`+(!has(p)&&/^https:\/\//.test(p.src||'')?`<a class="go" href="${esc(p.src)}" target="_blank" rel="noopener">Video ansehen</a>`:''))}
+   :p.dr?'<p class="m" style="margin-top:20px">Das ist nur ein Entwurf. Er geht erst online, wenn du ihn in Buffer einplanst.</p>':p.status==='error'?'<p class="bad" style="margin-top:20px">Der Upload ist fehlgeschlagen. Öffne Buffer und starte ihn neu.</p>':`<div class="big">${figure(hm(p.due))}<span class="cd" data-due="${+p.due}">${until(p.due)}</span></div><div class="st">${st(p.dur?Math.round(p.dur)+' s':'–','Videolänge')}</div>`+(!has(p)&&/^https:\/\//.test(p.src||'')?`<a class="go" href="${esc(p.src)}" target="_blank" rel="noopener">Video ansehen</a>`:''))}
 let from=null;
 const show=(id,el)=>{from=el;const o=el.querySelector?.('.th');ring=[...new Set([...el.parentElement.closest('#rail,#list,#queue,#hi,.bars')?.querySelectorAll('[data-id]')||[]].map(e=>e.dataset.id))];
-  if(o)o.style.viewTransitionName='orb';morph(()=>{if(o)o.style.viewTransitionName='';open=id;fill();$('so').style.viewTransitionName='orb';sheet.style.transform='';sheet.showModal();sheet.scrollTop=0;document.documentElement.style.overflow='hidden';$('so').querySelector('video')?.play().catch(()=>{})},true)};
+  if(o)o.style.viewTransitionName='orb';morph(()=>{if(o)o.style.viewTransitionName='';open=id;fill();$('so').style.viewTransitionName='orb';sheet.style.transform='';sheet.showModal();sheet.scrollTop=0;document.documentElement.style.overflow='hidden';},true)};
 const hide=()=>{if(!sheet.open)return;setTimeout(light,60);const o=document.querySelector(`section:not([hidden]) [data-id="${CSS.escape(open)}"] .th`),b=o?.getBoundingClientRect(),inV=b&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth;
   $('so').querySelector('video')?.pause();morph(()=>{sheet.close();const so=$('so');so._s='';so.innerHTML='';document.documentElement.style.overflow='';$('so').style.viewTransitionName='';sheet.style.transform='';if(inV){o.style.viewTransitionName='orb';setTimeout(()=>o.style.viewTransitionName='',650)}},true)};
 const step=d=>{const n=ring[ring.indexOf(open)+d];if(n)morph(()=>{open=n;fill();sheet.scrollTop=0},true)};
@@ -771,7 +774,7 @@ const C={cache:{staleTime:6e5}};
 
 /* bis zu 400 ältere Videos für Jahr und Lifetime, einmal pro Besuch */
 let olderRun=false;async function older(org,after){if(olderRun||!after)return;olderRun=true;const o=[];S.more=true;
-  try{for(let i=0;i<4&&after;i++){const d=read(await mcp.callTool(BUF,'list_posts',{organizationId:org,first:100,after,includeMetrics:true,status:['scheduled','sending','sent','error'],sort:[{field:'dueAt',direction:'desc'}]},{cache:{staleTime:36e5}}),x=>Array.isArray(x.edges));if(!d)break;o.push(...d.edges.map(e=>norm(e.node)));after=d.pageInfo?.hasNextPage?d.pageInfo.endCursor:null;S.more=!!after}}catch{}
+  try{for(let i=0;i<4&&after;i++){const d=read(await mcp.callTool(BUF,'list_posts',{organizationId:org,first:100,after,includeMetrics:true,status:['scheduled','sending','sent','error','draft'],sort:[{field:'dueAt',direction:'desc'}]},{cache:{staleTime:36e5}}),x=>Array.isArray(x.edges));if(!d)break;o.push(...d.edges.map(e=>norm(e.node)));after=d.pageInfo?.hasNextPage?d.pageInfo.endCursor:null;S.more=!!after}}catch{}
   S.old=o;olderRun=false;const h=new Set((S.posts||[]).map(p=>p.id));if(S.posts&&o.length){S.posts=[...S.posts,...o.filter(p=>!h.has(p.id)&&chan(p.ch))];draw()}}
 async function buffer(){
   const org=read(await mcp.callTool(BUF,'get_account',{},C),x=>x.organizations)?.organizations?.[0]?.organizationId;
@@ -779,7 +782,7 @@ async function buffer(){
   const ch=read(await mcp.callTool(BUF,'list_channels',{organizationId:org},C),Array.isArray)||[];
   S.ch=ch.filter(c=>c.service==='tiktok').map((c,i)=>({id:c.id,name:c.name,col:COL[i%COL.length],lit:LIT[i%LIT.length]}));
   draw();
-  subs.push(mcp.watchTool(BUF,'list_posts',{organizationId:org,first:100,includeMetrics:true,status:['scheduled','sending','sent','error'],sort:[{field:'dueAt',direction:'desc'}]},ev=>{
+  subs.push(mcp.watchTool(BUF,'list_posts',{organizationId:org,first:100,includeMetrics:true,status:['scheduled','sending','sent','error','draft'],sort:[{field:'dueAt',direction:'desc'}]},ev=>{
     if(ev.type==='error'){if(!ev.error.retryable)S.posts=null;say(why(ev.error));$('sync').textContent=S.at?'Letzter Stand '+hm(new Date(S.at)):'Nicht verbunden';return}
     const d=read(ev.result,x=>Array.isArray(x.edges));
     if(!d)return say('Buffer hat in einem unbekannten Format geantwortet.');
@@ -897,7 +900,7 @@ $('reload').onclick=renew;
       C.b=w?clamp((age-.15)/3.8):1;C.f=Math.min(H*.74,Math.max(W*.78,H*.6))*(1-Math.min(.28,Math.abs(v)*.006));C.scan=-99;const gt=(T*.37)%3;{const q=clamp((2.3-C.r)/1.35);C.gal=hl?q*q*(3-2*q)*(1-clamp(g/.55)):0;C.fade=1-clamp(C.gal*1.35);el.classList.toggle('gal',C.gal>.5&&!gone)}C.gl=w&&!gone&&gt<.16?1-gt/.16:0;
       {const k=fly;F[0]=Math.sin(T*2.1)*2.1;F[1]=-1.5+Math.sin(T*1.3)*3;F[2]=Math.cos(T*2.1)*2.1;F[3]+=((k?.8:0)-F[3])*Math.min(1,d*1.2)}
       const M=clamp(g/DUR);
-      if(D.length)glide(t,d);else V.T=T;gl?.draw(W,H,[M,(w?clamp(age/1.8):1)*C.fade,0,0],O,F,C);let ft=null;if(hl&&!hl.dead()){if(S.posts&&!gone){hl.hang([...vid].filter(pic).sort((a,b)=>b.views-a.views).concat(vis().filter(p=>p.status!=='sent'&&p.due>Date.now()&&pic(p)).sort((a,b)=>a.due-b.due)).slice(0,38));if(age>3)hl.load()}else if(!gone)hl.hang([]);if(C.gal>.004)ft=hl.draw(W,H,C,C.gal,T,Math.min(C.q<.6?1.4:2,devicePixelRatio||1),d)}
+      if(D.length)glide(t,d);else V.T=T;gl?.draw(W,H,[M,(w?clamp(age/1.8):1)*C.fade,0,0],O,F,C);let ft=null;if(hl&&!hl.dead()){if(S.posts&&!gone){hl.hang([...vid].filter(pic).sort((a,b)=>b.views-a.views).concat(vis().filter(p=>p.status==='scheduled'&&p.due>Date.now()&&pic(p)).sort((a,b)=>a.due-b.due)).slice(0,38));if(age>3)hl.load()}else if(!gone)hl.hang([]);if(C.gal>.004)ft=hl.draw(W,H,C,C.gal,T,Math.min(C.q<.6?1.4:2,devicePixelRatio||1),d)}
       tags(W,H,T,clamp((age-.9)/1.2)*(1-clamp(g/.45))*(1-clamp(C.gal*2)));if(C.gal>.3)shield(W,H,T,ft,d);
       if(gone&&g>=(O[2]?DUR:1.3)){last=t;pulling=false;requestAnimationFrame(()=>{el.remove();gl?.end()});return}requestAnimationFrame(frame)};
     const go1=()=>{used=true;el.classList.add('mv')};
