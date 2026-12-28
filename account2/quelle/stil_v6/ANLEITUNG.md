@@ -1,3 +1,12 @@
+# GESCHICHTEN AB 28.12. (geht jeder aelteren Story-Regel in dieser Datei vor)
+Der Nutzer nannte die Folgen Tor, Weg, Freitag, Knopf und Katze "die schlechtesten Storys off all time", obwohl der eigene Punktestand 87 bis 96 gab. Der Punktestand hat Bausteine gezaehlt, nicht ob jemand mitfiebert.
+Ursache: Die Schatzsuchen der Vorlagen haben etwa 400 Woerter in 2 Minuten. Auf 125 Woerter gequetscht bleiben zusammenhanglose Einzeiler, dazu jedes Mal dieselbe Reihenfolge (Mann da vorne, Reiche, Nachbar, Oma, Ben, alle auf einmal, Nichts, Oma loest es).
+Fuer 35 bis 40 Sekunden passt die andere Art der Vorlagen: EINE Regel, EINE Person (Hals waechst bei jedem Nein, rote Fussspuren).
+1. Regel in einem Satz, sofort zu sehen. 2. Eine Person will etwas Wichtiges oder hat Angst darum. 3. Jede Szene passiert WEGEN der vorigen. 4. Ein frueh gezeigtes Detail wird am Ende gebraucht. 5. Die Wendung stellt die Regel auf den Kopf. 6. Letzter Satz trifft und erklaert nichts.
+Gefuehl vor Gag: Liebe, Reue, Angst, Scham, Wut. Saetze verbinden (Also, Denn, Da, Aber). Verboten: die alte Reihenfolge, Oma als Loesung, Geld als einziges Ziel, dieselbe Endung zweimal in einer Woche.
+Beispiele in v4/texte.py: `zahl`, `zehn`, `luege`, `klopfen`. Tor: `python3 v6/story.py <key> <8 Noten 0-3>`, ab 20 von 24 und keine Note unter 2. Die 40-%-Grenze fuer verbundene Saetze trennt neue (ab 0,44) von alten Texten (bis 0,34).
+Vor dem Bauen laut nacherzaehlen: Geht es in zwei Saetzen und will man das Ende wissen? Sonst wegwerfen.
+
 # Neuer Stil (Riesen-Ei): so entsteht eine Folge
 
 Ordner im Scratchpad: `p6` (Bild), `v6` (Stimme/Mischung), `v7` (Kinderstimme, Musik in `v7/km`), `v4/texte.py` (Texte), `v5/mess.py`, `buf` (fertige Videos). Fehlen sie, von hier kopieren.
@@ -83,7 +92,6 @@ Bilder und Animation sind gut, die Geschichten waren zu kindlich. Nachgezählt i
 - Kein "Teil 2", kein alberner Kliffhänger (Klo, Schluckauf). Die Geschichte endet mit einer trockenen Schlusspointe.
 - Kein "Hast du es gesehen?" als Standard. Höchstens ganz selten.
 - Thema für Erwachsene: Arbeit, Geld, Schulden, Amt, Chef, Gier, Nachbarn. Absurde Regel, völlig ernst erzählt.
-- Aufbau: Regel und Ziel der Stadt, Mann da vorne, so funktioniert es, die Reichen, der Nachbar, Oma, ich, alle auf einmal, nichts, wahre Lösung, Schlusssatz.
 - Weiter 30 bis 40 Sekunden.
 
 ## Gemeinsame Bausteine
@@ -100,7 +108,7 @@ Bilder und Animation sind gut, die Geschichten waren zu kindlich. Nachgezählt i
 # PUNKTESTAND: unter 80 wird NICHT gepostet (Regel des Nutzers, 27.12.)
 `score/score.py <name>` bewertet 0-100. Geeicht an 13 viralen Vorbildern (9 davon 87-97), eigene Videos bis 27.12.: 51-75.
 - Schnitt, Tempo, Bewegung und Farbe sind bei uns laengst gleich wie bei den Vorbildern. Es fehlt an der Geschichte und am ersten Bild.
-- Bauplan fuer ueber 80: EIN Riesending + EIN Schatz oder Raetsel in 10 Sekunden, offen bis ins letzte Viertel; Alltagsding, das Oma/Tier frueh "falsch" benutzt (= Hinweis); alle auf einmal; "Nichts."; Ben findet es selbst; Aufloesung dreht den Anfang um; trockener letzter Satz.
+- Bauplan: siehe GESCHICHTEN AB 28.12. ganz oben.
 - Zuerst den TEXT bewerten (alles ausser E1-E3 und Messwerten), erst ab voller Story-Note bauen. Nach dem Rendern `messen.py` und das ganze Video neu bewerten.
 - Noten 0 / 0.5 / 1, im Zweifel die kleinere. Der Punktestand misst Aehnlichkeit mit viralen Videos, er sagt keine Aufrufe voraus. Nach 5 neuen Posts mit echten Zahlen nacheichen.
 
