@@ -115,3 +115,5 @@ Wunsch des Nutzers (27.12., über den Main-Chat weitergegeben): eigenes, reizvol
 Das Tor 93 (gepostet 27.12. 18:15, TikTok 7724033343800544551), Der Buergermeister ist weg 96 (geplant 28.12. 18:30), Bis Freitag 89,5 (geplant 28.12. 21:30). Nach 5 neuen Posts Punkte mit echten Zahlen abgleichen.
 Vorlagen: s_tor.js (Riesentor, Seilreihen, Goldkammer), s_weg.js (Tresor, unsichtbare Leute nur aus Kleidung, Kueche, Mehlwolken, Farbe), s_freitag.js (Riesenkugel, Strickdecke, Nachtszene oben).
 Warteschlange: warte.sh <key> (nur ein Rendern gleichzeitig). Danach score/abnahme.sh <key>, Noten in score/anlegen.py eintragen, cover/anhang.sh <key>.
+Der Knopf 87 (geplant 28.12. 9:42), Die Katze 90,5 (geplant 28.12. 13:01). Vorlagen: s_knopf.js (Riesenknopf, Schnee, Feuer-Instanzen `feuer`), s_katze.js (Riesenkatze mit Fell `buesch`, Hund, Fische, Zzz).
+STIMME: nur mit stimme.sh <key...> starten und dabei hoechstens eine kleine Vorschau rendern, sonst beendet das System sie wegen Speichermangel (27.12. zweimal).
