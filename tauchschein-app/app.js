@@ -11,9 +11,13 @@ const VERBAND = tafel({ PADI: .75, SSI: .8 });
 
 /* ---------- Fragen ---------- */
 const F = tafel(), KAP = tafel();
-for (const k of KAPITEL) { KAP[k.id] = k; for (const [id, frage, richtig, falsch, erkl, bild] of k.fragen) F[id] = { id, kap: k.id, frage, antw: [richtig, ...falsch], erkl, bild }; }
+for (const k of KAPITEL) { KAP[k.id] = k; for (const [id, frage, richtig, falsch, erkl, bild] of k.fragen) F[id] = { id, kap: k.id, frage, antw: [].concat(richtig, falsch), nr: Array.isArray(richtig) ? richtig.length : 1, erkl, bild }; }
 const aktiv = f => D.tab.on || !TABELLE.includes(f.id); // Tabellenfragen nur, wenn eingeschaltet
 const pruef = () => Object.values(F).filter(f => KAP[f.kap].pruefung && aktiv(f));
+// Eine Antwort ist eine Nummer (0 = richtig) oder bei Mehrfachfragen eine sortierte Liste. Richtig ist sie nur vollständig.
+const stimmt = (id, a) => F[id].nr === 1 ? a === 0 : Array.isArray(a) && a.length === F[id].nr && a.every(x => x < F[id].nr);
+const gueltig = (id, a) => F[id].nr === 1 ? [0, 1, 2, 3].includes(a) : Array.isArray(a) && a.length > 0 && a.length <= 4 && new Set(a).size === a.length && a.every(x => [0, 1, 2, 3].includes(x));
+const loesung = f => f.antw.slice(0, f.nr).join('; ');
 const mischen = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const karte = id => ({ id, ord: mischen([0, 1, 2, 3]), a: null }); // ord: Anzeigeplatz -> Antwort, 0 ist richtig
 
@@ -32,7 +36,7 @@ function sauber(d) {
   if (d.tab) o.tab = { on: !!d.tab.on, t: zahl(d.tab.t) };
   const seen = new Set();
   for (const e of Array.isArray(d.ex) ? d.ex : []) if (e && zahl(e.t) > o.reset && Array.isArray(e.ans) && VERBAND[e.v] && !seen.has(e.t)) {
-    const ans = e.ans.filter(a => Array.isArray(a) && F[a[0]] && [-1, 0, 1, 2, 3].includes(a[1])); if (!ans.length) continue;
+    const ans = e.ans.filter(a => Array.isArray(a) && F[a[0]] && (a[1] === -1 || gueltig(a[0], a[1]))); if (!ans.length) continue;
     seen.add(e.t); o.ex.push({ t: e.t, v: e.v, dauer: zahl(e.dauer), ans });
   }
   o.ex.sort((a, b) => b.t - a.t); o.ex.length = Math.min(o.ex.length, 25);
@@ -49,7 +53,7 @@ function vereinen(a, b) {
   if (b.kt > a.kt) { o.kurs = b.kurs; o.kt = b.kt; }
   return sauber(o);
 }
-const kartenOk = l => Array.isArray(l) && l.length && l.every(c => c && F[c.id] && Array.isArray(c.ord) && [...c.ord].sort().join() === '0,1,2,3' && (c.a === null || [0, 1, 2, 3].includes(c.a)));
+const kartenOk = l => Array.isArray(l) && l.length && l.every(c => c && F[c.id] && Array.isArray(c.ord) && [...c.ord].sort().join() === '0,1,2,3' && (c.a === null || gueltig(c.id, c.a)) && (!c.w || !c.w.length || F[c.id].nr > 1 && gueltig(c.id, c.w)));
 function sauberL(l) {
   const o = { sess: null, ex: null };
   if (l?.sess && kartenOk(l.sess.items) && l.sess.items[l.sess.i]) o.sess = l.sess;
@@ -141,7 +145,7 @@ function pruefungsfragen(n) {
   return mischen(ks.flatMap(x => mischen(kapFragen(x.k.id)).slice(0, x.n).map(f => f.id)));
 }
 const noetig = (n, v) => Math.ceil(n * VERBAND[v] - 1e-9);
-const wertung = e => { const r = e.ans.filter(a => a[1] === 0).length; return { r, n: e.ans.length, soll: noetig(e.ans.length, e.v), ok: r >= noetig(e.ans.length, e.v) }; };
+const wertung = e => { const r = e.ans.filter(a => stimmt(...a)).length; return { r, n: e.ans.length, soll: noetig(e.ans.length, e.v), ok: r >= noetig(e.ans.length, e.v) }; };
 const uhr = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600); return (h ? h + ':' : '') + String(Math.floor(s / 60) % 60).padStart(h ? 2 : 1, '0') + ':' + String(s % 60).padStart(2, '0'); };
 const komma = (x, n = 1) => x.toFixed(n).replace('.', ',');
 const mz = (n, e, m) => `${n} ${n === 1 ? e : m}`;
@@ -191,14 +195,20 @@ V.kapitel = id => {
 /* Üben */
 function starteUebung(ids, titel, kap = '') { if (!ids.length) return; L.sess = { rang: rang(), titel, kap, items: ids.map(karte), i: 0, n: ids.length, start: ids }; sichereL(); gehe('ueben'); }
 const quizkopf = (mitte, id, i, n) => `<div class="quizkopf"><div class="w schmal"><div class="oben"><button class="rund" data-do="schliessen" aria-label="Schließen">${IC.x}</button><span class="zahl">${mitte}</span><button class="rund" data-do="merken" data-id="${id}" aria-pressed="${!!D.m[id]?.on}" aria-label="Frage merken">${IC.stern}</button></div><div class="balken" aria-hidden="true"><i style="width:${100 * i / n}%"></i></div></div></div>`;
-const frageHtml = (f, c, sofort) => `${sofort ? `<p class="leise klein">${KAP[f.kap].name}</p>` : ''}<h2 tabindex="-1">${f.frage}</h2>${f.bild ? `<div class="bildfeld">${BILD.zeichen(f.bild)}</div>` : ''}
-  <div class="antworten" role="group" aria-label="Antworten">${c.ord.map((a, p) => `<button class="antwort${sofort ? '' : c.a === a ? ' gewaehlt' : ''}" data-do="antwort" data-p="${p}" ${sofort ? '' : `aria-pressed="${c.a === a}"`}><em aria-hidden="true">${'ABCD'[p]}</em><span>${f.antw[a]}</span><s></s></button>`).join('')}</div>`;
+const gewaehlt = (c, a) => Array.isArray(c.a ?? c.w) ? (c.a ?? c.w).includes(a) : c.a === a;
+const umschalten = (l, a) => { l = l || []; return (l.includes(a) ? l.filter(x => x !== a) : [...l, a]).sort(); };
+const zeigeWahl = c => $$('.antwort').forEach((x, p) => { const an = gewaehlt(c, c.ord[p]); x.classList.toggle('gewaehlt', an); x.setAttribute('aria-pressed', an); });
+// Üben und Tauchgang: bei Mehrfachfragen erst auswählen, dann prüfen
+function auswaehlen(c, p) { c.w = umschalten(c.w, c.ord[p]); zeigeWahl(c); const w = $('#weiter'); w.disabled = !c.w.length; w.textContent = c.w.length ? 'Prüfen' : 'Antworten wählen'; }
+const knopfText = c => F[c.id].nr === 1 ? ['Antwort wählen', 'disabled'] : c.w?.length ? ['Prüfen', ''] : ['Antworten wählen', 'disabled'];
+const frageHtml = (f, c, sofort) => `${sofort ? `<p class="leise klein">${KAP[f.kap].name}</p>` : ''}<h2 tabindex="-1">${f.frage}</h2>${f.nr > 1 ? '<p class="mehrere">Mehrere Antworten sind richtig</p>' : ''}${f.bild ? `<div class="bildfeld">${BILD.zeichen(f.bild)}</div>` : ''}
+  <div class="antworten${f.nr > 1 ? ' viele' : ''}" role="group" aria-label="${f.nr > 1 ? 'Antworten, mehrere richtig' : 'Antworten'}">${c.ord.map((a, p) => `<button class="antwort${gewaehlt(c, a) ? ' gewaehlt' : ''}" data-do="antwort" data-p="${p}" ${sofort && f.nr === 1 ? '' : `aria-pressed="${gewaehlt(c, a)}"`}><em aria-hidden="true">${'ABCD'[p]}</em><span>${f.antw[a]}</span><s></s></button>`).join('')}</div>`;
 V.ueben = () => {
   const s = L.sess; if (!s) return V.lernen();
   if (s.fertig) return V.sessEnde();
   const c = s.items[s.i], f = F[c.id];
   return quizkopf((c.wdh ? 'Noch einmal' : `Frage ${s.i + 1} von ${s.items.length}`) + `<b id="serie" class="serie" ${s.serie >= 3 ? '' : 'hidden'}>${s.serie || 0} in Folge</b>`, c.id, s.i, s.items.length) + `<div class="w schmal frage">${frageHtml(f, c, true)}<div id="erkl"></div></div>
-  <div class="fuss"><div class="w schmal"><button class="k haupt" id="weiter" data-do="weiter" disabled>Antwort wählen</button></div></div>`;
+  <div class="fuss"><div class="w schmal"><button class="k haupt" id="weiter" data-do="weiter" ${knopfText(c)[1]}>${knopfText(c)[0]}</button></div></div>`;
 };
 const LOB = ['Richtig', 'Genau', 'Sitzt', 'Stimmt', 'Sauber'];
 function zeigeLoesung(ansage) {
@@ -207,29 +217,29 @@ function zeigeLoesung(ansage) {
   $('#weiter').textContent = s.i + 1 < s.items.length ? 'Weiter' : 'Ergebnis ansehen';
 }
 function loesungAnzeigen(c, serie, ansage) {
-  const f = F[c.id], ok = c.a === 0;
-  $$('.antwort').forEach((b, p) => { const a = c.ord[p]; b.disabled = true; if (a === 0) { b.classList.add('richtig'); $('s', b).textContent = '✓'; } else if (a === c.a) { b.classList.add('falsch'); $('s', b).textContent = '✕'; } else b.classList.add('blass'); });
-  $('#erkl').innerHTML = `<div class="erkl${ok ? '' : ' f'}"><h3>${ok ? LOB[serie % LOB.length] : 'Leider falsch'}</h3>${ok ? '' : `<p>Richtig ist: <strong>${f.antw[0]}</strong></p>`}<p>${f.erkl}</p></div>`;
+  const f = F[c.id], ok = stimmt(c.id, c.a), viele = f.nr > 1, fast = viele && !ok && c.a.every(x => x < f.nr);
+  $$('.antwort').forEach((b, p) => { const a = c.ord[p]; b.disabled = true; b.classList.remove('gewaehlt'); if (a < f.nr) { const da = gewaehlt(c, a); b.classList.add('richtig'); if (viele && !da) b.classList.add('fehlt'); $('s', b).textContent = viele && !da ? 'fehlte' : '✓'; } else if (gewaehlt(c, a)) { b.classList.add('falsch'); $('s', b).textContent = '✕'; } else b.classList.add('blass'); });
+  $('#erkl').innerHTML = `<div class="erkl${ok ? '' : ' f'}"><h3>${ok ? LOB[serie % LOB.length] : fast ? 'Fast, da fehlte noch etwas' : 'Leider falsch'}</h3>${ok ? '' : `<p>Richtig ${viele ? 'sind' : 'ist'}: <strong>${loesung(f)}</strong></p>`}<p>${f.erkl}</p></div>`;
   const w = $('#weiter'); w.disabled = false;
   if (ansage) {
     const sr = $('#serie'); if (sr) { sr.hidden = serie < 3; sr.textContent = `${serie} in Folge`; }
     ton(ok ? serie >= 3 ? 'serie' : 'gut' : 'falsch'); if (ok) { const r = $('.antwort.richtig').getBoundingClientRect(); blubb(r.left + r.width / 2, r.top + r.height / 2, serie >= 3 ? 16 : 9); }
-    $('#ansage').textContent = (ok ? 'Richtig. ' : `Falsch. Richtig ist: ${f.antw[0]}. `) + f.erkl; w.focus({ preventScroll: true });
+    $('#ansage').textContent = (ok ? 'Richtig. ' : `Falsch. Richtig: ${loesung(f)}. `) + f.erkl; w.focus({ preventScroll: true });
     const r = $('#erkl').getBoundingClientRect(), unten = innerHeight - 84; if (r.bottom > unten) scrollBy({ top: Math.min(r.bottom - unten, r.top - $('.quizkopf,.tgkopf').offsetHeight - 10), behavior: ruhe() });
   }
 }
 const ruhe = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 V.sessEnde = () => {
-  const s = L.sess, erst = s.items.filter(c => !c.wdh), r = erst.filter(c => c.a === 0).length, f = erst.filter(c => c.a !== 0);
+  const s = L.sess, erst = s.items.filter(c => !c.wdh), r = erst.filter(c => stimmt(c.id, c.a)).length, f = erst.filter(c => !stimmt(c.id, c.a));
   return `<header class="ergebnis ${r / erst.length >= .75 ? 'gut' : ''}"><div class="w"><h1 tabindex="-1">${r === erst.length ? 'Alles richtig!' : r / erst.length >= .75 ? 'Stark gemacht' : 'Dranbleiben'}</h1><div class="gross">${r}/${erst.length}</div><p>${f.length ? `${mz(f.length, 'Frage kommt', 'Fragen kommen')} bald wieder dran, bis sie sitzen.` : 'Beim ersten Versuch richtig. Der Taucher ist wieder etwas tiefer.'}</p></div></header>
   <div class="w schmal">${typeof s.rang === 'string' && RANG.findIndex(r => r[1] === s.rang) < RANG.findIndex(r => r[1] === rang()) ? `<div class="fund">${BILD.taucher}<div><b>Neuer Rang: ${rang()}</b>Du bist jetzt ${komma(18 * anteil(pruef()))} m tief.</div></div>` : ''}${(s.neu || []).filter(k => KAP[k]).map(k => `<div class="fund">${BILD.tier(k)}<div><b>Neu in deinem Riff: ${BILD.tierName(k)}</b>Du hast das Thema „${KAP[k].name}“ geschafft.</div></div>`).join('')}<div class="reihe"><button class="k haupt" data-do="nochmal">Weiter üben</button><button class="k" data-do="sess-zu">Fertig</button></div>${f.length ? `<section class="abschnitt"><h2>Noch einmal ansehen</h2>${f.map(c => rueck(c.id, c.a)).join('')}</section>` : ''}</div>`;
 };
-const rueck = (id, a) => { const f = F[id], ok = a === 0; return `<details><summary><span class="${ok ? 'j' : 'n'}" aria-label="${ok ? 'richtig' : 'falsch'}">${ok ? '✓' : '✕'}</span><span>${f.frage}</span></summary><div class="innen">${f.bild ? `<div class="bildfeld" style="margin:0">${BILD.zeichen(f.bild)}</div>` : ''}${ok ? '' : `<p><span class="n">Deine Antwort:</span> ${a > 0 ? f.antw[a] : 'keine'}</p>`}<p><span class="j">Richtig:</span> ${f.antw[0]}</p><p>${f.erkl}</p></div></details>`; };
+const rueck = (id, a) => { const f = F[id], ok = stimmt(id, a); return `<details><summary><span class="${ok ? 'j' : 'n'}" aria-label="${ok ? 'richtig' : 'falsch'}">${ok ? '✓' : '✕'}</span><span>${f.frage}</span></summary><div class="innen">${f.bild ? `<div class="bildfeld" style="margin:0">${BILD.zeichen(f.bild)}</div>` : ''}${ok ? '' : `<p><span class="n">Deine Antwort:</span> ${a === -1 ? 'keine' : [].concat(a).map(x => f.antw[x]).join('; ')}</p>`}<p><span class="j">Richtig:</span> ${loesung(f)}</p><p>${f.erkl}</p></div></details>`; };
 
 /* Prüfung */
 V.pruefung = () => {
   const v = D.verband, p = Math.round(VERBAND[v] * 100);
-  return kopf('Prüfung', 'So wie im Kurs: 50 Fragen, je eine richtige Antwort, Auflösung erst am Ende.') + `<div class="w schmal">
+  return kopf('Prüfung', 'So wie im Kurs: 50 Fragen, bei manchen sind mehrere Antworten richtig. Auflösung erst am Ende.') + `<div class="w schmal">
   <section class="abschnitt"><h2>Dein Verband</h2><p>Die Tauchschule sagt dir, ob du nach PADI oder SSI lernst. Beide Scheine gelten weltweit.</p>
   <div class="chips" role="group" aria-label="Verband">${Object.keys(VERBAND).map(x => `<button data-do="verband" data-v="${x}" aria-pressed="${x === v}">${x}, ab ${VERBAND[x] * 100} %</button>`).join('')}</div>
   <h3 style="margin-top:22px">Arbeitet deine Schule mit Tauchtabelle?</h3><p class="leise klein" style="margin-top:4px">Viele Schulen unterrichten nur noch mit Tauchcomputer. Frag nach. Bei Ja kommen ${TABELLE.length} Tabellenfragen dazu.</p>
@@ -239,6 +249,7 @@ V.pruefung = () => {
   <section class="abschnitt"><h2>So läuft es in echt</h2><ul class="punkte">
   <li><b>Meist am zweiten Kurstag</b>Vorher machst du die Theorie-Kapitel in der App deines Verbands, oft schon zu Hause.</li>
   <li><b>50 Multiple-Choice-Fragen</b>In der Regel auf Papier oder in der App und ohne festes Zeitlimit. Die Uhr läuft hier nur zur Orientierung mit.</li>
+  <li><b>Manchmal mehrere richtige Antworten</b>Dann steht es über den Antworten. In der App zählt die Frage nur, wenn du alle richtigen und keine falsche gewählt hast.</li>
   <li><b>75 % bei PADI, meist 80 % bei SSI</b>Falsche Antworten geht dein Tauchlehrer mit dir durch. Reicht es nicht, darfst du wiederholen.</li>
   <li><b>Sprache</b>Frag bei der Buchung nach deutscher Prüfung oder deutschem Tauchlehrer. Für Englisch gibt es unter „Wissen“ die Fachbegriffe.</li></ul></section>
   ${D.ex.length ? `<section class="abschnitt"><h2>Deine Prüfungen</h2><ul class="liste">${D.ex.map(e => { const w = wertung(e); return `<li><a class="zeile" href="#ergebnis-${e.t}"><b>${w.ok ? 'Bestanden' : 'Nicht bestanden'}</b><strong class="proz ${w.ok ? 'j' : 'n'} zahl">${w.r}/${w.n}</strong><span>${datum(e.t)}, ${e.v}, ${uhr(e.dauer)}</span></a></li>`; }).join('')}</ul></section>` : ''}
@@ -252,15 +263,15 @@ V.test = () => {
 };
 V.ergebnis = t => {
   const e = D.ex.find(x => x.t === +t); if (!e) return V.pruefung();
-  const w = wertung(e), je = KAPITEL.map(k => [k, e.ans.filter(a => F[a[0]].kap === k.id)]).filter(x => x[1].length), falsch = e.ans.filter(a => a[1] !== 0);
+  const w = wertung(e), je = KAPITEL.map(k => [k, e.ans.filter(a => F[a[0]].kap === k.id)]).filter(x => x[1].length), falsch = e.ans.filter(a => !stimmt(...a));
   return `<header class="ergebnis ${w.ok ? 'gut' : ''}"><div class="w"><h1 tabindex="-1">${w.ok ? 'Bestanden!' : 'Noch nicht bestanden'}</h1><div class="gross">${w.r}/${w.n}</div><p>${Math.round(100 * w.r / w.n)} % richtig, nötig sind ${w.soll} Antworten bei ${e.v}. Dauer ${uhr(e.dauer)}.${w.ok ? '' : ` Dir ${w.soll - w.r === 1 ? 'fehlt 1 Antwort' : `fehlen ${w.soll - w.r} Antworten`}.`}</p></div></header>
   <div class="w schmal"><div class="reihe">${falsch.length ? `<button class="k haupt" data-do="ex-fehler" data-t="${e.t}">${falsch.length === 1 ? 'Diesen Fehler' : `Diese ${falsch.length} Fehler`} üben</button>` : ''}<a class="k" style="text-decoration:none" href="#pruefung">Zur Prüfungsseite</a></div>
-  <section class="abschnitt"><h2>Nach Themen</h2><ul class="themen">${je.map(([k, l]) => { const r = l.filter(a => a[1] === 0).length; return `<li><span>${k.name}</span><strong class="zahl">${r}/${l.length}</strong><div class="balken" aria-hidden="true"><i style="width:${100 * r / l.length}%"></i></div></li>`; }).join('')}</ul></section>
+  <section class="abschnitt"><h2>Nach Themen</h2><ul class="themen">${je.map(([k, l]) => { const r = l.filter(a => stimmt(...a)).length; return `<li><span>${k.name}</span><strong class="zahl">${r}/${l.length}</strong><div class="balken" aria-hidden="true"><i style="width:${100 * r / l.length}%"></i></div></li>`; }).join('')}</ul></section>
   <section class="abschnitt"><h2>Alle Antworten</h2><div class="chips" role="group" aria-label="Filter"><button data-do="filter" data-f="falsch" aria-pressed="${falsch.length > 0}" ${falsch.length ? '' : 'disabled'}>Falsche (${falsch.length})</button><button data-do="filter" data-f="alle" aria-pressed="${!falsch.length}">Alle (${w.n})</button></div><div id="rueck">${(falsch.length ? falsch : e.ans).map(a => rueck(...a)).join('')}</div></section></div>`;
 };
 function abgeben() {
   const e = L.ex; if (!e) return; const t = jetzt();
-  e.items.forEach(c => merke(c.id, c.a === 0));
+  e.items.forEach(c => merke(c.id, stimmt(c.id, c.a)));
   D.ex.unshift({ t, v: e.v, dauer: Math.round(e.ms), ans: e.items.map(c => [c.id, c.a ?? -1]) }); D.ex.length = Math.min(D.ex.length, 25);
   neueTiere(); L.ex = null; sichereL(); sichere(); gehe('ergebnis-' + t, true);
   if (wertung(D.ex[0]).ok) { ton('fanfare'); blubb(innerWidth / 2, innerHeight * .8, 44); }
@@ -268,8 +279,8 @@ function abgeben() {
 
 /* Blitzrunde: Spiel gegen die Zeit, zählt nicht für den Lernstand */
 let B = null, btakt = 0;
-function blitzFrage() { const f = F[B.rest.pop() || (B.rest = mischen(pruef().map(x => x.id))).pop()]; B.f = f; B.stimmt = Math.random() < .5; B.zeig = B.stimmt ? 0 : 1 + Math.floor(Math.random() * 3); B.offen = true; }
-function blitzStart() { B = { rest: mischen(pruef().map(f => f.id)), ms: 60000, punkte: 0, serie: 0, n: 0, ende: false }; blitzFrage(); if (ansicht.name === 'blitz') zeichne(); else gehe('blitz'); }
+function blitzFrage() { const f = F[B.rest.pop() || (B.rest = mischen(pruef().filter(x => x.nr === 1).map(x => x.id))).pop()]; B.f = f; B.stimmt = Math.random() < .5; B.zeig = B.stimmt ? 0 : 1 + Math.floor(Math.random() * 3); B.offen = true; }
+function blitzStart() { B = { rest: mischen(pruef().filter(f => f.nr === 1).map(f => f.id)), ms: 60000, punkte: 0, serie: 0, n: 0, ende: false }; blitzFrage(); if (ansicht.name === 'blitz') zeichne(); else gehe('blitz'); }
 V.blitz = () => {
   if (!B) return V.start();
   if (B.ende) return `<header class="ergebnis gut"><div class="w"><h1 tabindex="-1">${B.rekord ? 'Neuer Rekord!' : 'Zeit ist um'}</h1><div class="gross">${B.punkte}</div><p>${B.punkte === 1 ? 'Punkt' : 'Punkte'} aus ${mz(B.n, 'Antwort', 'Antworten')}. Dein Rekord: ${D.hs.n}.</p></div></header><div class="w schmal"><div class="reihe"><button class="k haupt" data-do="blitz">Noch eine Runde</button><a class="k" style="text-decoration:none" href="#start">Fertig</a></div></div>`;
@@ -293,10 +304,11 @@ V.tauchgang = () => {
   if (!T) return V.start();
   if (T.ende) { const ok = T.ende === 'oben', st = ok ? T.luft >= 90 ? 3 : T.luft >= 50 ? 2 : 1 : 0;
     return `<header class="ergebnis ${ok ? 'gut' : ''}"><div class="w"><h1 tabindex="-1">${!ok ? 'Luft alle' : st === 3 ? 'Perfekter Tauchgang!' : 'Sicher zurück!'}</h1><div class="sterne" role="img" aria-label="${st} von 3 Sternen">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= st ? 'an' : ''}"><path d="M12 2.500L15 9L22 9.700L16.700 14.300L18.300 21.200L12 17.600L5.700 21.200L7.300 14.300L2 9.700L9 9Z"/></svg>`).join('')}</div><p>${ok ? `Du bist mit ${T.luft} bar an der Oberfläche. ${st === 1 ? 'Knapp: Unter 50 bar ist deine Reserve angebrochen.' : 'Deine Reserve ist unberührt.'}${T.rekord ? ' Das ist dein neuer Rekord.' : ''}` : `Auf ${komma(T.tiefe)} m war Schluss. Zum Glück hat dir dein Buddy den Oktopus gegeben.`}</p><p>${T.gut} von ${mz(T.n, 'Frage', 'Fragen')} richtig.</p></div></header><div class="w schmal">${(T.neu || []).map(k => `<div class="fund">${BILD.tier(k)}<div><b>Neu in deinem Riff: ${BILD.tierName(k)}</b>${TIERE[k]}</div></div>`).join('')}<div class="reihe"><button class="k haupt" data-do="tg">Noch ein Tauchgang</button><a class="k" style="text-decoration:none" href="#start">Fertig</a></div></div>`; }
-  return `<div class="tgkopf"><button class="rund" data-do="tg-zu" aria-label="Schließen">${IC.x}</button>${tgSzene()}</div><div class="w schmal frage">${frageHtml(F[T.c.id], T.c, true)}<div id="erkl"></div></div><div class="fuss"><div class="w schmal"><button class="k haupt" id="weiter" data-do="tg-weiter" disabled>Antwort wählen</button></div></div>`;
+  return `<div class="tgkopf"><button class="rund" data-do="tg-zu" aria-label="Schließen">${IC.x}</button>${tgSzene()}</div><div class="w schmal frage">${frageHtml(F[T.c.id], T.c, true)}<div id="erkl"></div></div><div class="fuss"><div class="w schmal"><button class="k haupt" id="weiter" data-do="tg-weiter" ${knopfText(T.c)[1]}>${knopfText(T.c)[0]}</button></div></div>`;
 };
 function tgAntwort(b) {
-  const c = T.c; if (c.a !== null || T.ende) return; c.a = c.ord[+b.dataset.p]; const ok = c.a === 0; merke(c.id, ok); T.n++;
+  const c = T.c; if (c.a !== null || T.ende) return; if (b && F[c.id].nr > 1) return auswaehlen(c, +b.dataset.p);
+  c.a = b ? c.ord[+b.dataset.p] : c.w; const ok = stimmt(c.id, c.a); merke(c.id, ok); T.n++;
   T.serie = ok ? T.serie + 1 : 0; if (ok) T.gut++; T.luft = Math.max(0, T.luft - (ok ? 10 : 35)); T.alt = T.tiefe;
   if (ok) { if (T.phase === 'ab') { T.tiefe = Math.min(18, T.tiefe + (T.serie >= 3 ? 3 : 2)); if (T.tiefe === 18) T.phase = 'auf'; } else if (T.phase === 'auf') { T.tiefe = Math.max(5, T.tiefe - 6.5); if (T.tiefe === 5) T.phase = 'stopp'; } else T.tiefe = 0; }
   const oben = ok && T.tiefe === 0; if (oben) T.ende = 'oben'; else if (T.luft === 0) T.ende = 'leer';
@@ -390,6 +402,11 @@ function dialog(titel, html, knoepfe) {
 const abgabeFrage = () => { const o = L.ex.items.filter(c => c.a === null).length, m = L.ex.items.filter(c => c.mark).length; dialog('Prüfung abgeben?', `<p>${o ? `${mz(o, 'Frage ist', 'Fragen sind')} noch offen und ${o === 1 ? 'zählt' : 'zählen'} als falsch.` : 'Alle Fragen sind beantwortet.'}${m ? ` ${mz(m, 'Frage ist', 'Fragen sind')} markiert.` : ''}</p>`, [['Abgeben', 'ex-fertig', 'haupt'], ['Zurück zur Prüfung', 'dlg-zu']]); };
 
 /* ---------- Aktionen ---------- */
+function uebAntwort() {
+  const s = L.sess, c = s.items[s.i], ok = stimmt(c.id, c.a); merke(c.id, ok); s.serie = ok ? (s.serie || 0) + 1 : 0;
+  if (!ok && s.items.filter(x => x.id === c.id).length < 3) s.items.push({ ...karte(c.id), wdh: true });
+  sichereL(); sichere(); zeigeLoesung(true);
+}
 const TUN = {
   ueben: b => { const k = b.dataset.kap, ids = (k ? kapFragen(k) : pruef()).map(f => f.id); starteUebung(auswahl(ids, +b.dataset.n), k ? KAP[k].name : 'Gemischt', k || ''); },
   fehler: () => starteUebung(auswahl(fehler(), 20), 'Fehler', '!fehler'),
@@ -399,17 +416,15 @@ const TUN = {
     if (ansicht.name === 'tauchgang') return tgAntwort(b);
     const a = p => c.ord[p]; let c;
     if (ansicht.name === 'test') {
-      c = L.ex.items[L.ex.i]; const w = a(+b.dataset.p); c.a = c.a === w ? null : w; sichereL();
-      $$('.antwort').forEach((x, p) => { const an = c.a !== null && c.ord[p] === c.a; x.classList.toggle('gewaehlt', an); x.setAttribute('aria-pressed', an); });
+      c = L.ex.items[L.ex.i]; const w = a(+b.dataset.p); if (F[c.id].nr > 1) { const l = umschalten(c.a, w); c.a = l.length ? l : null; } else c.a = c.a === w ? null : w; sichereL(); zeigeWahl(c);
       $('.quizkopf .balken i').style.width = 100 * L.ex.items.filter(x => x.a !== null).length / L.ex.items.length + '%'; return;
     }
     const s = L.sess; c = s.items[s.i]; if (c.a !== null) return;
-    c.a = a(+b.dataset.p); merke(c.id, c.a === 0); s.serie = c.a === 0 ? (s.serie || 0) + 1 : 0;
-    if (c.a !== 0 && s.items.filter(x => x.id === c.id).length < 3) s.items.push({ ...karte(c.id), wdh: true });
-    sichereL(); sichere(); zeigeLoesung(true);
+    if (F[c.id].nr > 1) { auswaehlen(c, +b.dataset.p); return sichereL(); }
+    c.a = a(+b.dataset.p); uebAntwort();
   },
   tg: () => tgStart(), 'tg-zu': () => { T = null; gehe('start', true); },
-  'tg-weiter': () => { if (!T || T.c.a === null) return; if (T.ende === 'oben' || T.neu?.length) { ton('fanfare'); blubb(innerWidth / 2, innerHeight * .8, 40); } T.alt = T.tiefe; if (!T.ende) tgFrage(); zeichne(); },
+  'tg-weiter': () => { if (!T) return; if (T.c.a === null) { if (T.c.w?.length) tgAntwort(); return; } if (T.ende === 'oben' || T.neu?.length) { ton('fanfare'); blubb(innerWidth / 2, innerHeight * .8, 40); } T.alt = T.tiefe; if (!T.ende) tgFrage(); zeichne(); },
   tier: b => { const s = $('#sprech'), k = b.dataset.k; s.innerHTML = `<b>${BILD.tierName(k)}</b> ${TIERE[k]}`; s.classList.remove('da'); void s.offsetWidth; s.classList.add('da'); clearTimeout(sprechZeit); sprechZeit = setTimeout(() => s.classList.remove('da'), 7000); const r = b.getBoundingClientRect(); ton('gut'); blubb(r.left + r.width / 2, r.top, 7); },
   salto: b => { b.classList.remove('dreh'); void b.offsetWidth; b.classList.add('dreh'); const r = b.getBoundingClientRect(); ton('serie'); blubb(r.left + r.width * .8, r.top, 14); },
   tabelle: b => { D.tab = { on: b.dataset.w === '1', t: jetzt() }; sichere(); zeichne(true); $(`[data-do=tabelle][data-w="${D.tab.on ? 1 : 0}"]`).focus({ preventScroll: true }); },
@@ -422,7 +437,7 @@ const TUN = {
   },
   'b-weiter': () => { if (!B || B.offen) return; blitzFrage(); zeichne(); },
   ton: b => { tonAn = !tonAn; schreib('tauch-ton', tonAn); b.setAttribute('aria-pressed', tonAn); b.textContent = tonAn ? 'Töne an' : 'Töne aus'; ton('gut'); },
-  weiter: () => { const s = L.sess; if (!s || s.items[s.i].a === null) return; if (s.i + 1 < s.items.length) s.i++; else { s.fertig = true; s.neu = neueTiere(); if (s.neu.length) sichere(); const e = s.items.filter(c => !c.wdh); if (s.neu.length || e.filter(c => c.a === 0).length / e.length >= .75) { ton('fanfare'); blubb(innerWidth / 2, innerHeight * .8, 34); } } sichereL(); zeichne(); },
+  weiter: () => { const s = L.sess; if (!s) return; const c = s.items[s.i]; if (c.a === null) { if (c.w?.length) { c.a = c.w; uebAntwort(); } return; } if (s.i + 1 < s.items.length) s.i++; else { s.fertig = true; s.neu = neueTiere(); if (s.neu.length) sichere(); const e = s.items.filter(c => !c.wdh); if (s.neu.length || e.filter(c => stimmt(c.id, c.a)).length / e.length >= .75) { ton('fanfare'); blubb(innerWidth / 2, innerHeight * .8, 34); } } sichereL(); zeichne(); },
   nochmal: () => { const k = L.sess.kap, n = Math.max(10, Math.min(20, L.sess.n)); const pool = k === '!fehler' ? fehler() : k === '!gemerkt' ? gemerkt() : (k ? kapFragen(k) : pruef()).map(f => f.id); starteUebung(auswahl(pool.length ? pool : pruef().map(f => f.id), n), L.sess.titel, pool.length ? k : ''); },
   'sess-zu': () => { L.sess = null; sichereL(); gehe('start', true); },
   schliessen: () => { if (ansicht.name === 'test') return dialog('Prüfung pausieren?', '<p>Deine Antworten bleiben gespeichert. Du kannst jederzeit weitermachen.</p>', [['Weitermachen', 'dlg-zu', 'haupt'], ['Pausieren', 'pause'], ['Prüfung verwerfen', 'ex-weg', 'rot']]); const k = L.sess?.kap; if (L.sess && L.sess.items.every(c => c.a === null)) { L.sess = null; sichereL(); } gehe(KAP[k] ? 'kapitel-' + k : 'lernen', true); },
@@ -435,8 +450,8 @@ const TUN = {
   'ex-mark': b => { const c = L.ex.items[L.ex.i]; c.mark = !c.mark; b.setAttribute('aria-pressed', c.mark); sichereL(); },
   'ex-raster': () => dialog('Übersicht', `<p class="leise klein">Gefüllt: beantwortet. Gelber Punkt: markiert.</p><div class="raster">${L.ex.items.map((c, i) => `<button data-do="ex-spring" data-i="${i}" class="${c.a !== null ? 'voll2' : ''} ${c.mark ? 'mark' : ''}" ${i === L.ex.i ? 'aria-current="true"' : ''} aria-label="Frage ${i + 1}, ${c.a !== null ? 'beantwortet' : 'offen'}${c.mark ? ', markiert' : ''}">${i + 1}</button>`).join('')}</div>`, [['Abgeben', 'ex-abgabe', 'haupt'], ['Schließen', 'dlg-zu']]),
   'ex-spring': b => { dlg.close(); L.ex.i = +b.dataset.i; sichereL(); zeichne(); }, 'ex-abgabe': abgabeFrage, 'ex-fertig': () => { dlg.close(); uhrStopp(); abgeben(); },
-  'ex-fehler': b => { const e = D.ex.find(x => x.t === +b.dataset.t); if (e) starteUebung(mischen(e.ans.filter(a => a[1] !== 0).map(a => a[0])), 'Prüfungsfehler', '!fehler'); },
-  filter: b => { const e = D.ex.find(x => x.t === +ansicht.arg), f = b.dataset.f; $$('[data-do=filter]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#rueck').innerHTML = e.ans.filter(a => f === 'alle' || a[1] !== 0).map(a => rueck(...a)).join(''); },
+  'ex-fehler': b => { const e = D.ex.find(x => x.t === +b.dataset.t); if (e) starteUebung(mischen(e.ans.filter(a => !stimmt(...a)).map(a => a[0])), 'Prüfungsfehler', '!fehler'); },
+  filter: b => { const e = D.ex.find(x => x.t === +ansicht.arg), f = b.dataset.f; $$('[data-do=filter]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#rueck').innerHTML = e.ans.filter(a => f === 'alle' || !stimmt(...a)).map(a => rueck(...a)).join(''); },
   ballon: b => { vonUnten = b.dataset.u === '1'; $$('[data-do=ballon]').forEach(x => x.setAttribute('aria-pressed', x === b)); labor(); },
   verdecken: b => { verdeckt = !verdeckt; b.setAttribute('aria-pressed', verdeckt); begriffe(); },
   aufdecken: b => { const li = b.closest('li'), w = document.createElement('b'), x = document.createElement('span'); w.textContent = b.dataset.d; x.textContent = b.dataset.x; b.remove(); li.append(w, x); },

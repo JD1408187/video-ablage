@@ -166,3 +166,7 @@ main.seite{animation-name:seite}@keyframes seite{from{opacity:0;transform:transl
 .stempel{position:absolute;z-index:2;top:14px;padding:6px 16px;border-radius:12px;font:800 22px/1.2 Gabarito,sans-serif;color:var(--bg);pointer-events:none}.stempel.ja{left:16px;background:var(--gut);opacity:var(--ja,0);transform:rotate(-8deg)}.stempel.nein{right:16px;background:var(--schlecht);opacity:var(--nein,0);transform:rotate(8deg)}
 .wischtipp{text-align:center;margin-top:12px}
 @media(prefers-reduced-motion:reduce){.stempel{transition:none}}
+
+/* Fragen mit mehreren richtigen Antworten */
+.mehrere{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:99px;background:var(--gelb);color:#06303a;font-weight:700;font-size:15px}
+.viele .antwort em{border-radius:10px}.antwort{grid-template-columns:34px minmax(0,1fr) minmax(24px,auto)}.antwort.fehlt{border-style:dashed}.antwort.fehlt s{font-size:14px}
