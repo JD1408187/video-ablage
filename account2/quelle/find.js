@@ -1,0 +1,2 @@
+const f=require('./sim.js');let c=[];for(let s=1;s<16000;s++){const r=f(s);if(r.out>9.1&&r.out<9.7){const b=r.ev.filter(e=>e.k=='break').map(e=>e.t);let g=b[0];for(let i=1;i<b.length;i++)g=Math.max(g,b[i]-b[i-1]);c.push([g,s,r.out,b.map(v=>+v.toFixed(1))])}}
+c.sort((a,b)=>a[0]-b[0]);console.log(c.length,JSON.stringify(c.slice(0,3)));require('fs').writeFileSync('ball.json',JSON.stringify({seed:c[0][1],ev:f(c[0][1]).ev}));

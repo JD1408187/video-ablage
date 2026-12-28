@@ -1,0 +1,5 @@
+# anhang.sh <key> : haengt cover/<key>.png als letzte 3 Bilder an (Buffer nimmt nur einen Moment aus dem Video als Titelbild) und gibt den thumbnailOffset in ms aus
+cd /tmp/claude-0/s/024463949488/scratchpad; k=$1; v=p6/f_${k}_musik.mp4
+n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $v)
+ffmpeg -v error -y -i $v -loop 1 -framerate 60 -t 0.05 -i cover/$k.png -filter_complex "[0:v]fps=60,format=yuv420p,setsar=1[a];[1:v]scale=1080:1920,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v];[0:a]volume=1.6dB,alimiter=limit=0.84:attack=3:release=60:level=0,apad=pad_dur=0.05[s]" -map "[v]" -map "[s]" -c:v libx264 -crf 18 -maxrate 15M -bufsize 30M -preset medium -pix_fmt yuv420p -ar 44100 -c:a aac -b:a 192k -movflags +faststart buf/${k}_c.mp4
+o=$(( (n+1)*1000/60 + 8 )); echo "Bilder $n Offset $o ms"; ffmpeg -v error -y -ss $(python3 -c "print($o/1000)") -i buf/${k}_c.mp4 -frames:v 1 cover/probe_$k.jpg; ls -la buf/${k}_c.mp4 | awk '{print $5}'
