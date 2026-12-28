@@ -1,8 +1,9 @@
 // Durchlauf im echten Browser. Aufruf: node test.js (braucht Playwright)
 const { chromium } = require('playwright'), assert = require('assert'), path = require('path');
-const { KAPITEL } = require('./fragen.js');
+const { KAPITEL: ALLE, TABELLE } = require('./fragen.js');
+const KAPITEL = ALLE.map(k => ({ ...k, fragen: k.fragen.filter(f => !TABELLE.includes(f[0])) }));
 const URL = 'file://' + path.join(__dirname, 'index.html'), F = {};
-for (const k of KAPITEL) for (const f of k.fragen) F[f[0]] = f;
+for (const k of ALLE) for (const f of k.fragen) F[f[0]] = f;
 const nachText = (t, r) => Object.values(F).find(f => f[1] === t && r.includes(f[2]) && f[3].every(x => r.includes(x)));
 let n = 0; const ok = t => { n++; console.log('ok  ' + t); };
 (async () => {
@@ -15,8 +16,8 @@ let n = 0; const ok = t => { n++; console.log('ok  ' + t); };
   // 1. Jede Frage einmal richtig, dann einmal falsch
   const teil1 = async () => {
     let p, q, s;
-    p = await neu();
-    for (const k of KAPITEL) {
+    p = await neu(); await tab(p, 'pruefung'); await p.click('[data-do=tabelle][data-w="1"]'); await p.reload(); assert.equal(await p.getAttribute('[data-do=tabelle][data-w="1"]', 'aria-pressed'), 'true');
+    for (const k of ALLE) {
       await tab(p, 'lernen'); await p.click(`a[href="#kapitel-${k.id}"]`); await p.click('[data-do=ueben][data-n="99"]');
       const gesehen = new Set();
       for (let i = 0; i < k.fragen.length; i++) {
@@ -46,12 +47,12 @@ let n = 0; const ok = t => { n++; console.log('ok  ' + t); };
       await tab(p, 'pruefung'); await p.click(`[data-v=${verband}]`); await p.click('[data-do=ex-neu][data-n="50"]');
       const z = {}, ids = new Set();
       for (let i = 0; i < 50; i++) {
-        const { f, a } = await frage(p); ids.add(f[0]); const kap = KAPITEL.find(k => k.fragen.includes(f)).id; z[kap] = (z[kap] || 0) + 1;
+        const { f, a } = await frage(p); ids.add(f[0]); const kap = ALLE.find(k => k.fragen.includes(f)).id; z[kap] = (z[kap] || 0) + 1;
         await p.click(`.antwort >> nth=${i < richtig ? a.indexOf(f[2]) : a.findIndex(x => x !== f[2])}`); assert.equal(await p.locator('.erkl,.richtig,.falsch').count(), 0);
         if (i === 24) { await p.reload(); assert.equal(await p.locator('.antwort.gewaehlt').count(), 1); assert((await p.textContent('.oben span')).startsWith('25 von 50')); }
         await p.click('#weiter');
       }
-      assert.equal(ids.size, 50); for (const k of KAPITEL) assert.equal(z[k.id] || 0, k.pruefung);
+      assert.equal(ids.size, 50); for (const k of KAPITEL) assert.equal(z[k.id] || 0, k.pruefung); assert(!TABELLE.some(t => ids.has(t)));
       await p.click('[data-do=ex-fertig]'); assert.equal(await p.textContent('h1'), soll ? 'Bestanden!' : 'Noch nicht bestanden'); assert.equal(await p.textContent('.gross'), richtig + '/50');
     };
     await pruefung(p, 'PADI', 37, false); await pruefung(p, 'PADI', 38, true); await pruefung(p, 'SSI', 39, false); await pruefung(p, 'SSI', 40, true);
@@ -67,9 +68,9 @@ let n = 0; const ok = t => { n++; console.log('ok  ' + t); };
   };
   // 3. Wissen und Kurs
   const teil7 = async () => {
-    const p = await neu(); await p.clock.install(); await tab(p, 'start'); await p.click('.blitzkarte'); let pkt = 0;
+    const p = await neu(); await p.clock.install(); await tab(p, 'start'); await p.click('.blitzkarte[data-do=blitz]'); let pkt = 0;
     for (let i = 0; i < 12; i++) {
-      const t = await p.textContent('.frage h2'), a = await p.textContent('.aussage b'), l = Object.values(F).filter(f => f[1] === t && [f[2], ...f[3]].includes(a)), wahr = l.some(f => f[2] === a), bild = await p.locator('.zeichen').count(); if (bild) { await p.click('[data-do=blitz-zu]'); await p.click('.blitzkarte'); pkt = 0; i = -1; continue; }
+      const t = await p.textContent('.frage h2'), a = await p.textContent('.aussage b'), l = Object.values(F).filter(f => f[1] === t && [f[2], ...f[3]].includes(a)), wahr = l.some(f => f[2] === a), bild = await p.locator('.zeichen').count(); if (bild) { await p.click('[data-do=blitz-zu]'); await p.click('.blitzkarte[data-do=blitz]'); pkt = 0; i = -1; continue; }
       const richtig = i % 4 !== 3; await p.keyboard.press((wahr === richtig) ? 'ArrowRight' : 'ArrowLeft');
       if (richtig) { pkt++; assert.equal(await p.locator('.erkl').count(), 0); } else { assert.equal(await p.locator('.erkl').count(), 1); const z = await p.textContent('#bz'); await p.clock.runFor(5000); assert.equal(await p.textContent('#bz'), z); await p.click('#weiter'); }
       assert.equal(parseInt(await p.textContent('.punkte-z')), pkt);
@@ -78,6 +79,16 @@ let n = 0; const ok = t => { n++; console.log('ok  ' + t); };
     ok('Blitzrunde: Wertung, Zeit hält bei Erklärung an, Rekord');
     await tab(p, 'kurs'); await p.click('[data-do=ton]'); await p.reload(); await tab(p, 'kurs'); assert.equal(await p.textContent('[data-do=ton]'), 'Töne aus'); ok('Töne ausschalten bleibt gespeichert');
     const g = d => { const x = new Date(); x.setDate(x.getDate() - d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }; await p.evaluate(t => localStorage.setItem('tauch-stand', JSON.stringify({ tage: Object.fromEntries(t.map(x => [x, { n: 5, t: 9 }])) })), [g(1), g(2), g(3), g(5)]); await p.reload(); await tab(p, 'start'); assert((await p.textContent('.ziel')).includes('3 Tage in Folge')); ok('Tagesserie');
+  };
+  const teil8 = async () => {
+    const p = await neu();
+    const runde = async plan => { await tab(p, 'start'); await p.click('.tgkarte'); let i = 0; while (await p.locator('.tgszene').count()) { const { f, a } = await frage(p), r = plan(i++); assert(!TABELLE.includes(f[0])); await p.click(`.antwort >> nth=${r ? a.indexOf(f[2]) : a.findIndex(x => x !== f[2])}`); assert.equal(await p.textContent('.antwort.richtig span'), f[2]); if (i === 2 && r) assert.equal(await p.textContent('#tgt'), '4,0 m'); await p.click('#weiter'); assert(i < 40); } return i; };
+    assert.equal(await runde(() => true), 10); assert.equal(await p.textContent('h1'), 'Perfekter Tauchgang!'); assert.equal(await p.locator('.sterne .an').count(), 3); assert.equal((await stand(p)).tg.n, 100);
+    assert.equal(await runde(() => false), 6); assert.equal(await p.textContent('h1'), 'Luft alle'); assert.equal((await stand(p)).tg.n, 100);
+    await runde(i => i !== 4); assert.equal(await p.textContent('h1'), 'Sicher zurück!'); assert.equal(await p.locator('.sterne .an').count(), 2); ok('Tauchgang: Tiefe, Luft, Sterne, Rekord');
+    await tab(p, 'start'); await p.click('.tgkarte'); await p.reload(); assert(await p.locator('.szene').count()); await p.click('.salto', { force: true });
+    await p.evaluate(() => localStorage.setItem('tauch-stand', JSON.stringify({ r: { umwelt: { on: true, t: 5 } } }))); await p.reload(); await p.click('.g-umwelt', { force: true }); assert((await p.textContent('#sprech.da')).includes('größte Fisch')); ok('Tiere und Taucher antippen');
+    await p.click('.blitzkarte[data-do=blitz]'); for (let i = 0; i < 6; i++) { const r = await p.locator('#wisch').boundingBox(), x = r.x + r.width / 2, y = r.y + 30; const vor = await p.locator('.wisch').textContent(); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + 40, y); await p.mouse.up(); assert.equal(await p.locator('.erkl').count(), 0); assert.equal(await p.locator('.wisch').textContent(), vor); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + (i % 2 ? 60 : -60), y); await p.mouse.move(x + (i % 2 ? 130 : -130), y); await p.mouse.up(); if (await p.locator('.erkl').count()) await p.click('#weiter'); else assert(parseInt(await p.textContent('.punkte-z')) > 0); } ok('Wischen');
   };
   const teil3 = async () => {
     let p, q, s; p = await neu();
@@ -111,10 +122,11 @@ let n = 0; const ok = t => { n++; console.log('ok  ' + t); };
     let p, q, s;
     await Promise.all([320, 360, 700, 1280].map(async width => { const p = await neu({ viewport: { width, height: 700 } }); const pruefe = async w => { const r = await p.evaluate(() => ({ s: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), k: [...document.querySelectorAll('button,#tabs a,summary,.zeile,input')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 80)) })); assert(r.s <= width, `${w} bei ${width}: ${r.s}`); assert.deepEqual(r.k, [], w); };
       for (const t of ['start', 'lernen', 'pruefung', 'wissen', 'kurs']) { await tab(p, t); await pruefe(t); }
+      await tab(p, 'start'); await p.click('.tgkarte'); await pruefe('tauchgang'); await p.click('.antwort >> nth=1'); await pruefe('tauchgang2'); await p.click('[data-do=tg-zu]'); await p.click('.blitzkarte[data-do=blitz]'); await pruefe('blitz'); await p.click('[data-do=blitz-zu]');
       await tab(p, 'lernen'); await p.click('a[href="#kapitel-ausruestung"]'); await pruefe('kapitel'); await p.click('[data-n="99"]'); for (let i = 0; i < 20; i++) { await p.click('.antwort:not(:disabled) >> nth=0'); await pruefe('frage'); await p.click('#weiter'); } await p.click('[data-do=schliessen]');
       await tab(p, 'pruefung'); await p.click('[data-n="50"]'); await pruefe('test'); await p.click('[data-do=ex-raster]'); await pruefe('raster'); await p.click('[data-do=ex-abgabe]'); await p.click('[data-do=ex-fertig]'); assert.equal(await p.textContent('.gross'), '0/50'); await pruefe('ergebnis'); await p.context().close(); }));
     ok('Layout bei 320, 360, 700 und 1280 Pixeln');
   };
-  await Promise.all([teil1(), teil2(), teil3(), teil4(), teil5(), teil6(), teil7()]);
+  await Promise.all([teil1(), teil2(), teil3(), teil4(), teil5(), teil6(), teil7(), teil8()]);
   assert.deepEqual(fehler, []); ok('keine Fehler in der Browserkonsole'); await b.close(); console.log(n + ' Blöcke bestanden');
 })().catch(e => { console.error(e); process.exit(1); });
