@@ -125,3 +125,10 @@ Vorlagen: s_tor.js (Riesentor, Seilreihen, Goldkammer), s_weg.js (Tresor, unsich
 Warteschlange: warte.sh <key> (nur ein Rendern gleichzeitig). Danach score/abnahme.sh <key>, Noten in score/anlegen.py eintragen, cover/anhang.sh <key>.
 Der Knopf 87 (geplant 28.12. 9:42), Die Katze 90,5 (geplant 28.12. 13:01). Vorlagen: s_knopf.js (Riesenknopf, Schnee, Feuer-Instanzen `feuer`), s_katze.js (Riesenkatze mit Fell `buesch`, Hund, Fische, Zzz).
 STIMME: nur mit stimme.sh <key...> starten und dabei hoechstens eine kleine Vorschau rendern, sonst beendet das System sie wegen Speichermangel (27.12. zweimal).
+
+## Eingeplant Mo 28.12.2026 (deutsche Zeit)
+- 9:42 Die Zahl 6b31e57631208f43e1d7a1c2 (90)
+- 13:01 Zehn Minuten 6b31e592463a1e3678b54543 (82,5)
+- 18:30 Die Luege 6b31f5a165381f754b8b5b49 (85)
+- 21:30 Das Klopfen 6b31f0d77b4f623d92c6287d (83)
+- Als Entwurf zurueckgelegt: Knopf, Katze, Buergermeister weg, Bis Freitag
