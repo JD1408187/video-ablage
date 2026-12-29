@@ -153,7 +153,8 @@ STIMME: nur mit stimme.sh <key...> starten und dabei hoechstens eine kleine Vors
 ### Geliefert für Mi 30.12.2026 (Nutzer postet selbst)
 - hals 87,5 Punkte, 6:40 deutsch / 12:40 Thai, geliefert
 - tueren 92,5 Punkte, 12:30 deutsch / 18:30 Thai, geliefert
-- geplant: eilen 15:30 / 21:30, stroh 18:30 / 0:30 (Do)
+- eilen 89 Punkte, 15:30 deutsch / 21:30 Thai, geliefert
+- stroh 90,5 Punkte, 18:30 deutsch / 0:30 Thai (Do), geliefert. Achtung: Wendung (Strohhalm im Haar) liegt nah an "war die ganze Zeit da", so nicht wiederholen.
 
 ### Zahlen, gemessen 29.12. 21:35 deutsch (öffentliche Aufrufe)
 Klopfen 215 (25 h alt), Stein 224 (16 h), Eiffelturm 173 (7 h), Erinnerungen 204 (4 h). Alle Videos seit 28.12. bleiben bei 170 bis 290; die Punkte sagen die Aufrufe nicht voraus.
