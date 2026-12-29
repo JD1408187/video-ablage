@@ -149,3 +149,11 @@ STIMME: nur mit stimme.sh <key...> starten und dabei hoechstens eine kleine Vors
 - Bausteine in p6/bau4.js: Sprechblase, lange Haelse, Haufen (Geld, Gold, Schluessel), Kuh, Koenig, Krone, Tuerenwelt, Riesenschrift am Huegel, Blumen, Herzen, Klopapier/Bagger in s_stroh.js.
 - Gesicht der Hauptfigur wegen der hohen Tolle tiefer ins Bild nehmen: Blickpunkt der Kamera etwa bei y 4.0 bis 4.5, damit der Untertitel unter dem Kinn sitzt.
 - Speicher: neben der Stimmaufnahme hoechstens 2 kleine Vorschauen gleichzeitig.
+
+### Geliefert für Mi 30.12.2026 (Nutzer postet selbst)
+- hals 87,5 Punkte, 6:40 deutsch / 12:40 Thai, geliefert
+- tueren 92,5 Punkte, 12:30 deutsch / 18:30 Thai, geliefert
+- geplant: eilen 15:30 / 21:30, stroh 18:30 / 0:30 (Do)
+
+### Zahlen, gemessen 29.12. 21:35 deutsch (öffentliche Aufrufe)
+Klopfen 215 (25 h alt), Stein 224 (16 h), Eiffelturm 173 (7 h), Erinnerungen 204 (4 h). Alle Videos seit 28.12. bleiben bei 170 bis 290; die Punkte sagen die Aufrufe nicht voraus.
