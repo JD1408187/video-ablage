@@ -29,7 +29,7 @@ let HB;const haar=()=>HB??=(()=>{const g=new T.Group(),S=(a,b,c,d,f=.6,m=HA)=>g.
  for(let i=0;i<7;i++){const a=1.5+(i/6)*(2*P-3);S(p(a,.2,1.4),p(a,.8,1.6),p(a+.1,1.12,1.02),.27,.5)}
  /* Tolle: waechst links vorn hoch und schwingt mit einer Spitze nach rechts */
  S([-.5,1.08,.42],[-.78,2.12,.62],[1.3,1.95,.42],.5,.85);S([-.15,1.08,.48],[-.05,1.95,.82],[1.32,1.46,.5],.42,.85);S([-.6,1.1,.1],[-1.0,2.36,.1],[.98,2.36,.05],.45,.85);S([.27,1.1,.44],[.62,1.6,.76],[1.16,1.1,.5],.3,.8);S([-.5,1.1,-.25],[-.9,2.0,-.4],[.72,2.0,-.45],.5,.85);S([.1,1.1,0],[.4,1.9,0],[1.2,1.55,-.1],.45,.85);
- S([-.46,1.2,.74],[-.42,2.08,1.12],[1.4,1.74,.78],.23,.7,HO);
+ S([-.3,1.32,.5],[-.62,2.12,1.2],[1.4,1.74,.78],.23,.7,HO);
  S([-.62,1.12,.55],[-.95,1.0,.72],[-.8,.62,.66],.15,.6);return g})();
 export const held=(f='frech',o={})=>{const g=man({top:'#fbfaf6',jacke:'#232127',h:'keine',hair:'#6d3421',hose:'#232127',skin:'#f0b27a',schuh:'#17151a',sohle:'#3b3a47',gurt:'#17151a',s:1,ph:.4,...o,f:'ok'}),J=g.J,b=haar().clone();b.position.y=-.95;J.haar.add(b);
  const fl=J.kopf.children[2];fl.position.set(0,.55,.567);g.fk=f;g.setFace=t=>{const z=((t+g.ph)%2.9)<.09&&!['angst','wow','lieb'].includes(g.fk),u=t+g.ph*3.1,bl=g.blick??[0,0,1,0,0,-1,0][Math.floor(u/.9)%7];fl.material=gesicht(z?'zu':g.fk,g.talk?[1,2,3,1,2,0][Math.floor(t*11+g.ph)%6]:0,z?0:bl)};g.setFace(1);
