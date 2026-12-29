@@ -301,3 +301,52 @@ F['zehn']=[('n', 'In dieser Stadt darf jeder einmal im Leben die Zeit zurückdre
 F['luege']=[('n', 'In dieser Stadt schrumpfst du bei jeder Lüge.'), ('n', 'Unser Bürgermeister ist zwei Meter zehn. Also muss er der ehrlichste Mann der Stadt sein.'), ('n', 'Wer ihn bei einer Lüge erwischt, bekommt sein Amt.'), ('n', 'Ich bin zwölf Zentimeter groß.'), ('n', 'Denn mein Chef fragt jeden Morgen, ob ich gerne zur Arbeit komme.'), ('n', 'Gestern fiel ich durch ein Gitter, direkt ins Rathaus.'), ('n', 'Da stand der Bürgermeister. Aber sein Rücken war offen.'), ('n', 'Innen saß ein Mann, kleiner als mein Daumen, und zog an Hebeln.'), ('n', 'Also zog ich den Stecker. Vor der ganzen Stadt.'), ('n', 'Dann sagte ich zum ersten Mal nur die Wahrheit. Mit jedem Satz wurde ich größer.'), ('n', 'Heute bin ich selbst Bürgermeister. Zwei Meter, ganz ehrlich.'), ('n', 'Dann fragte meine Frau, ob mir ihre neue Frisur gefällt.'), ('n', 'Ich wohne jetzt im Schuhkarton.')]
 
 F['klopfen']=[('n', 'In dieser Stadt klopft es jede Nacht um drei an deine Tür.'), ('n', 'Es gibt nur eine Regel: Mach niemals auf.'), ('n', 'Denn da draußen steht etwas, das klingt wie jemand, den du liebst.'), ('n', 'Vor fünf Jahren ist mein Bruder verschwunden. Seitdem klopft er.'), ('n', 'Er ruft meinen Namen. Er weint. Und ich halte mir die Ohren zu.'), ('n', 'Gestern sagte er: Ben, der Schlüssel liegt immer noch im Baumhaus.'), ('n', 'Das wusste nur er. Also machte ich auf.'), ('n', 'Draußen war es hell. Da stand mein Bruder.'), ('n', 'Und hinter ihm standen alle, die verschwunden sind.'), ('n', 'Er sagte: Wir sind nie verschwunden.'), ('n', 'Ihr habt euch eingesperrt. Vor fünf Jahren. Aus Angst.'), ('n', 'Heute Nacht klopfe ich mit. Bitte mach auf.')]
+
+n_=lambda s:[('n',z) for z in s.strip().split('\n')]
+F['stein']=n_('''In dieser Stadt wird jedes Geheimnis zu einem Stein. Und du musst ihn tragen.
+Die meisten haben zwei oder drei in der Hosentasche.
+Aber mein Vater zog einen Sack, so groß wie ein Haus.
+Alle wechselten die Straßenseite. Denn so viele Geheimnisse hat nur ein Verbrecher.
+Ich schämte mich. Also zog ich weg und rief nie wieder an.
+Gestern ist sein Sack gerissen. Mitten auf der Straße.
+Da rollte mir ein Stein vor die Füße. Und darauf stand mein Name.
+Der Unfall. Die Schulden. Die Nacht bei der Polizei.
+Das waren nicht seine Geheimnisse. Es waren meine.
+Er hat sie nie jemandem erzählt. Auch nicht, als ich ging.
+Nur der größte Stein war von ihm. Darauf stand: Er fehlt mir.
+Den tragen wir jetzt zusammen nach Hause.''')
+F['erinn']=n_('''In dieser Stadt kannst du deine Erinnerungen verkaufen.
+Ein Urlaub bringt hundert Euro. Aber die große Liebe bringt ein Vermögen.
+Denn die Reichen trinken sie abends wie Wein.
+Dann wurde meine Frau krank. Und die Operation kostete mehr, als ich je verdiene.
+Also ging ich in den Laden und verkaufte das Wertvollste, das ich hatte.
+Als ich herauskam, hielt ich einen Koffer voll Geld. Und wusste nicht mehr, wofür.
+Auf meinem Arm stand nur: Krankenhaus, Zimmer zwölf.
+Dort lag eine fremde Frau. Sie lachte, als sie mich sah. Dann weinte sie.
+Ich fragte: Kennen wir uns?
+Da wischte sie sich die Tränen ab und sagte: Noch nicht. Setz dich.
+Am Samstag heiraten wir. Sie sagt, zum zweiten Mal.''')
+F['lauf']=n_('''Dieser Mann brauchte 54 Jahre für einen einzigen Marathon.
+1912 reiste Shizo achtzehn Tage lang, um für Japan bei Olympia zu laufen.
+Aber am Tag des Rennens waren es zweiunddreißig Grad.
+Nach der Hälfte konnte er nicht mehr. Da half ihm eine Familie am Weg.
+Danach fuhr er still nach Hause. Und er sagte keinem Bescheid.
+Also galt er in Schweden als vermisst. Fünfzig Jahre lang.
+Dann fand ihn das schwedische Fernsehen. Er war längst Rentner.
+Und sie luden ihn ein, das Rennen zu beenden.
+Also kam er zurück. Mit fünfundsiebzig, im langen Mantel.
+Da lief er durchs Ziel. Nach 54 Jahren, acht Monaten und sechs Tagen.
+Er sagte: Es war eine lange Reise.
+Unterwegs habe ich geheiratet, sechs Kinder und zehn Enkel bekommen.''')
+F['turmv']=n_('''Dieser Mann hat den Eiffelturm verkauft. Und er gehörte ihm nicht.
+1925 gab sich Victor Lustig in Paris als Beamter aus.
+Er lud Schrotthändler ein und sagte: Der Turm kommt weg. Aber das ist geheim.
+Einer hieß Poisson. Er war neu in Paris und wollte endlich dazugehören.
+Doch dann wurde er misstrauisch. Also verlangte Lustig Schmiergeld.
+Da war Poisson beruhigt. Denn das konnte nur ein echter Beamter sein.
+Er zahlte. Und Lustig verschwand mit dem Koffer.
+Dann las er jeden Tag die Zeitung. Aber da stand nichts.
+Denn Poisson schämte sich so sehr, dass er nie zur Polizei ging.
+Also kam Lustig zurück. Und verkaufte den Turm gleich noch einmal.
+Erst dann floh er nach Amerika.
+Dort legte er sogar Al Capone rein.''')

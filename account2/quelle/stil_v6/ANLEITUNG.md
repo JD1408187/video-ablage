@@ -132,3 +132,11 @@ STIMME: nur mit stimme.sh <key...> starten und dabei hoechstens eine kleine Vors
 - 18:30 Die Luege 6b31f5a165381f754b8b5b49 (85)
 - 21:30 Das Klopfen 6b31f0d77b4f623d92c6287d (83)
 - Als Entwurf zurueckgelegt: Knopf, Katze, Buergermeister weg, Bis Freitag
+
+## Eingeplant Di 29.12.2026 (deutsche Zeit): 2 erfundene gegen 2 wahre Geschichten
+- 6:30 Der Stein (erfunden) 6b32fedcf01cea63a0beb7f4 (80, knapp) - gepostet
+- 15:45 Der Mann, der den Eiffelturm verkaufte (wahr) 6b33c4c383506ddaddc432cf (83) - Platz 12:30 verpasst, Sitzung stand still
+- 18:30 Erinnerungen zu verkaufen (erfunden) 6b33c4c58c7ad6599fc9b4e8 (87,5)
+- 22:44 54 Jahre fuer einen Marathon (wahr) 6b33c4c8131484acae0112d6 (84)
+- Zahlen vom Montag am 29.12. 15:35: Zahl 219, Zehn 287, Luege 264 Aufrufe. Faktenvideos 23.-25.12.: 3.900-5.200. Der hohe Punktestand hat bisher KEINE Aufrufe gebracht.
+- Lehre: jedes Video sofort nach dem Hochladen einplanen, nicht sammeln. Die Sitzung kann stundenlang stillstehen.
