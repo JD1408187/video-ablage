@@ -350,3 +350,57 @@ Denn Poisson schämte sich so sehr, dass er nie zur Polizei ging.
 Also kam Lustig zurück. Und verkaufte den Turm gleich noch einmal.
 Erst dann floh er nach Amerika.
 Dort legte er sogar Al Capone rein.''')
+
+# 30.12.: virale Vorlagen mit umgedrehtem Setting, eigene Worte, Hauptfigur = Figur des Nutzers (figur.js)
+F['hals']=n_('''In dieser Stadt wird dein Hals kürzer, jedes Mal, wenn du Ja sagst.
+Mein Chef sagt immer Nein. Er schaut oben aus dem Schornstein.
+Ich habe gar keinen Hals mehr.
+Denn ich arbeite jeden Samstag. Und zahle allen das Essen.
+Dann fragte mich ein alter Mann: Willst du meine Firma? Ja.
+Sie war natürlich pleite. Aber im Keller stand ein Halsverlängerer.
+Nur das Kabel war lose.
+Also steckte ich es rein. Und morgens stand die ganze Stadt vor der Tür.
+Nur mein eigener Hals blieb kurz. Denn jeder wollte Rabatt.
+Trotzdem wurde ich Millionär. Da kam mein alter Chef.
+Er sagte: Du leihst mir doch eine Million, oder?
+Ich schaute ihn an. Und sagte zum ersten Mal im Leben: Nein.
+Mein Kopf flog durch das Dach.
+Schöne Aussicht hier oben.''')
+F['tueren']=n_('''In dieser Stadt gibt es eine Million Türen. Und nur einen einzigen Schlüssel.
+Denn hinter einer davon liegt mehr Gold, als je ein Mensch gesehen hat.
+Mein Opa probierte zehntausend Türen. Mein Vater auch. Dann bekam ich den Schlüssel.
+Meine Frau sagte: Du redest mehr mit Türen als mit mir. Und dann ging sie.
+Gestern stand ich vor der letzten Tür. Die ganze Stadt hielt die Luft an.
+Er passte nicht.
+Alle gingen nach Hause. Nur ich blieb sitzen.
+Da klopfte es. Von innen.
+Eine Stimme sagte: Wir haben hier eine Million Schlüssel. Aber nur eine Tür.
+Also drückte ich einfach die Klinke.
+Sie war nie abgeschlossen. Seit dreihundert Jahren nicht.
+Das Gold habe ich gar nicht angeschaut.
+Denn ich stand schon vor der Tür meiner Frau. Und habe geklingelt.''')
+F['eilen']=n_('''In dieser Stadt liegt ein Berg aus Geld. Und keiner darf etwas behalten.
+Denn auf dem Hügel steht ein riesiges Schild. Darauf steht: Eilen.
+Also rennen wir. Und jeder schleppt das Geld ins Rathaus.
+Wer zu langsam ist, zahlt Strafe. An den Bürgermeister.
+Mein Vater rannte vierzig Jahre. Zur Rente bekam er Schuhe.
+Gestern war der Berg weg. Also brachte ich den letzten Schein selbst ins Büro.
+Der Bürgermeister war nicht da. Nur sein Hut.
+Er hing an einem goldenen Ständer. Und der sah aus wie ein T.
+Da schaute ich auf das Schild. Und auf die Lücke davor.
+Da sollte nie Eilen stehen. Da sollte Teilen stehen.
+Also trug ich das T zurück auf den Hügel. Ganz langsam.
+Seitdem hat jeder genug. Nur der Bürgermeister hat es jetzt eilig.''')
+F['stroh']=n_('''In dieser Stadt liegt ein Berg aus Gold. Und darin ein einziger Strohhalm.
+Das Gold will keiner. Denn daraus ist sogar unser Klopapier.
+Aber wir haben nur noch eine Kuh. Und die hat Hunger.
+Also versprach der König seine Krone dem, der den Strohhalm findet.
+Seitdem graben alle. Die einen mit Baggern. Und ich mit einem Suppenlöffel.
+Nur meine Frau sagt jeden Abend dasselbe: Geh mal zum Friseur.
+Nach zehn Jahren war der Berg weg. Kein Strohhalm.
+Der König weinte. Aber die Kuh schaute mich lange an.
+Dann zog sie mir etwas aus den Haaren.
+Zehn Jahre lang war er auf meinem Kopf.
+Ich rief: Gewonnen! Aber da hatte sie ihn schon gefressen.
+Und Regeln sind Regeln. Also bekam die Kuh die Krone.
+Es läuft jetzt besser als vorher.''')

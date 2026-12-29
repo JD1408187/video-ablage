@@ -140,3 +140,12 @@ STIMME: nur mit stimme.sh <key...> starten und dabei hoechstens eine kleine Vors
 - 22:44 54 Jahre fuer einen Marathon (wahr) 6b33c4c8131484acae0112d6 (84)
 - Zahlen vom Montag am 29.12. 15:35: Zahl 219, Zehn 287, Luege 264 Aufrufe. Faktenvideos 23.-25.12.: 3.900-5.200. Der hohe Punktestand hat bisher KEINE Aufrufe gebracht.
 - Lehre: jedes Video sofort nach dem Hochladen einplanen, nicht sammeln. Die Sitzung kann stundenlang stillstehen.
+
+# NEUE REGELN AB 30.12.2026 (Nutzer, 29.12.)
+- HAUPTFIGUR in JEDEM Video: `held()` aus p6/figur.js (Riesentolle mit oranger Straehne, schwarzer Anzug, uebergrosse orange Krawatte). Nur die normale Seite, Monsterseite nur, wenn sie zur Geschichte gehoert. Details: Ordner figur.
+- GESCHICHTEN: virale Vorlage nehmen, Setting umdrehen, mit eigenen Worten und eigener Stimme neu erzaehlen. Keine fremden Figuren, Bilder, Stimmen oder Lieder.
+- POSTEN: Der Nutzer postet selbst. Fertige Videos mit Text und Uhrzeit (deutsch und Thai) in den Chat schicken, NICHT mehr in Buffer einplanen.
+- Schon benutzte Vorlagen: Hals (hals), Schluessel (tueren), Geldberg/shared (eilen), Heuhaufen (stroh). Aelter und aehnlich: Ozean-Stoepsel (stoepsel), Tor (tor).
+- Bausteine in p6/bau4.js: Sprechblase, lange Haelse, Haufen (Geld, Gold, Schluessel), Kuh, Koenig, Krone, Tuerenwelt, Riesenschrift am Huegel, Blumen, Herzen, Klopapier/Bagger in s_stroh.js.
+- Gesicht der Hauptfigur wegen der hohen Tolle tiefer ins Bild nehmen: Blickpunkt der Kamera etwa bei y 4.0 bis 4.5, damit der Untertitel unter dem Kinn sitzt.
+- Speicher: neben der Stimmaufnahme hoechstens 2 kleine Vorschauen gleichzeitig.
