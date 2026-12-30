@@ -145,7 +145,7 @@ STIMME: nur mit stimme.sh <key...> starten und dabei hoechstens eine kleine Vors
 - HAUPTFIGUR in JEDEM Video: `held()` aus p6/figur.js (Riesentolle mit oranger Straehne, schwarzer Anzug, uebergrosse orange Krawatte). Nur die normale Seite, Monsterseite nur, wenn sie zur Geschichte gehoert. Details: Ordner figur.
 - GESCHICHTEN: virale Vorlage nehmen, Setting umdrehen, mit eigenen Worten und eigener Stimme neu erzaehlen. Keine fremden Figuren, Bilder, Stimmen oder Lieder.
 - POSTEN: Der Nutzer postet selbst. Fertige Videos mit Text und Uhrzeit (deutsch und Thai) in den Chat schicken, NICHT mehr in Buffer einplanen.
-- Schon benutzte Vorlagen: Hals (hals), Schluessel (tueren), Geldberg/shared (eilen), Heuhaufen (stroh). Aelter und aehnlich: Ozean-Stoepsel (stoepsel), Tor (tor).
+- Schon benutzte Vorlagen: Hals (hals), Schluessel (tueren), Geldberg/shared (eilen), Heuhaufen (stroh), rote Fussspuren (spur), Kommentarfeld (sterne), Koerpertausch (leben), Radierer/Bleistift (aber). Aelter und aehnlich: Ozean-Stoepsel (stoepsel), Tor (tor).
 - Bausteine in p6/bau4.js: Sprechblase, lange Haelse, Haufen (Geld, Gold, Schluessel), Kuh, Koenig, Krone, Tuerenwelt, Riesenschrift am Huegel, Blumen, Herzen, Klopapier/Bagger in s_stroh.js.
 - Gesicht der Hauptfigur wegen der hohen Tolle tiefer ins Bild nehmen: Blickpunkt der Kamera etwa bei y 4.0 bis 4.5, damit der Untertitel unter dem Kinn sitzt.
 - Speicher: neben der Stimmaufnahme hoechstens 2 kleine Vorschauen gleichzeitig.
@@ -158,3 +158,7 @@ STIMME: nur mit stimme.sh <key...> starten und dabei hoechstens eine kleine Vors
 
 ### Zahlen, gemessen 29.12. 21:35 deutsch (öffentliche Aufrufe)
 Klopfen 215 (25 h alt), Stein 224 (16 h), Eiffelturm 173 (7 h), Erinnerungen 204 (4 h). Alle Videos seit 28.12. bleiben bei 170 bis 290; die Punkte sagen die Aufrufe nicht voraus.
+
+### 30.12.: vier Folgen fuer den 31.12.
+`p6/bau5.js`: Fussspuren (`spuren`), Sterne ueber Koepfen (`mitS`, `sterne`), Zettel, Fernseher, Huette, Klavier, Krankenbett, Riesenwort zum Durchstreichen (`rwort`), Bleistift, Muellsack. Bettenfeld: `feld` in s_leben.js.
+Regel: kein Schild im Bild, das die Pointe vorher verraet. Erscheinende Blasen an das Wort koppeln (`o.at('wort')`), nicht an Prozent der Szene.
