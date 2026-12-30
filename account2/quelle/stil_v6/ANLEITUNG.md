@@ -162,3 +162,6 @@ Klopfen 215 (25 h alt), Stein 224 (16 h), Eiffelturm 173 (7 h), Erinnerungen 204
 ### 30.12.: vier Folgen fuer den 31.12.
 `p6/bau5.js`: Fussspuren (`spuren`), Sterne ueber Koepfen (`mitS`, `sterne`), Zettel, Fernseher, Huette, Klavier, Krankenbett, Riesenwort zum Durchstreichen (`rwort`), Bleistift, Muellsack. Bettenfeld: `feld` in s_leben.js.
 Regel: kein Schild im Bild, das die Pointe vorher verraet. Erscheinende Blasen an das Wort koppeln (`o.at('wort')`), nicht an Prozent der Szene.
+Geliefert (nur Chat, nichts geplant): spur 87 (40,0 s, 6:40), sterne 87,5 (39,7 s, 12:30), leben 84,5 (40,4 s, 15:30), aber 83,5 (39,2 s, 18:30). spur und leben mit `TP=1.15 bash kette.sh <key>` gebaut, sonst laenger als 41 s.
+Zahlen am 30.12. 21:20: Klopfen 215, Stein 224, Eiffelturm 247, Erinnerungen 210, Marathon 232; 22 Follower. Die Punkte sagen die Aufrufe bisher nicht voraus.
+Noch freie Vorlagen: Untergrund/Fenster, Pflanzentiere, Matratzen/Erbse, Mond putzen, Haimaul, Gold im Meer.
