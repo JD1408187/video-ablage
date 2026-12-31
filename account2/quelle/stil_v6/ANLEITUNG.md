@@ -165,3 +165,12 @@ Regel: kein Schild im Bild, das die Pointe vorher verraet. Erscheinende Blasen a
 Geliefert (nur Chat, nichts geplant): spur 87 (40,0 s, 6:40), sterne 87,5 (39,7 s, 12:30), leben 84,5 (40,4 s, 15:30), aber 83,5 (39,2 s, 18:30). spur und leben mit `TP=1.15 bash kette.sh <key>` gebaut, sonst laenger als 41 s.
 Zahlen am 30.12. 21:20: Klopfen 215, Stein 224, Eiffelturm 247, Erinnerungen 210, Marathon 232; 22 Follower. Die Punkte sagen die Aufrufe bisher nicht voraus.
 Noch freie Vorlagen: Untergrund/Fenster, Pflanzentiere, Matratzen/Erbse, Mond putzen, Haimaul, Gold im Meer.
+
+### 31.12.: vier Folgen fuer Fr 1.1.2027 (nur Chat, nichts in Buffer geplant)
+- ich 82 (37,8 s, 12:00 deutsch / 18:00 Thai), haare 80,5 (39,1 s, 15:00 / 21:00), angst 80 (36,6 s, 17:30 / 23:30), lampe 87,5 (39,2 s, 20:00 / 2:00 Sa)
+- `p6/bau6.js`: Lampe ueber dem Kopf (`lampe`), Huhn, sportlicher Doppelgaenger (`fit`), Glatzen (`kahl`), Locke, Muetze, Rasierer, Kuehlschrank, Toaster, Haltestelle, Waschmaschine
+- Vorschau: `p6/einzel.sh key anteil szene szene ...` (eine nach der anderen). `blatt.sh` startet je Bereich einen eigenen Browser: neben der Stimme NICHT benutzen, sonst bricht die Stimme wegen Speicher ab.
+- Einzelne Teile nachbessern: `WEITER=1` setzen, nur die betroffenen Dateien in p6/teile loeschen, dann warte.sh, abnahme.sh, anhang.sh.
+- Herzen (`herzen`) brauchen depthWrite:false, sonst stanzen sie Loecher in Sprechblasen.
+- Die Stimme verschluckt "an Neujahr" und "Tuer stand seiner"; so geht es: "Am ersten Januar", "Und vor der Tuer stand: seiner."
+- Beschreibung im Chat: im Kopierblock NUR die Beschreibung, nie die Uhrzeit.
