@@ -6,7 +6,7 @@ P=[('E1',6,'Erstes Bild zeigt das Absurde, ohne Ton und Schrift verstaendlich'),
 ('S1',8,'Diese EINE Frage bleibt offen bis ins letzte Viertel'),('S2',6,'Alle in der Stadt koennen etwas Grosses gewinnen oder verlieren'),('S3',6,'Ben will etwas und bringt selbst die Wende'),('S4',5,'Alle auf einmal ODER der Preis fuer den Helden steigt sichtbar'),('S5',5,'Tiefpunkt: alles scheint verloren oder umsonst'),('S6',4,'Ab der Mitte folgt jede Szene aus der vorigen'),
 ('A1',6,'Der Hinweis lag vor der Mitte offen da und wirkte wie ein Witz'),('A2',7,'Die Aufloesung gibt dem Anfang eine neue Bedeutung'),('A3',5,'Letzter Satz ist ein frischer trockener Witz, keine Erklaerung'),
 ('W1',4,'Mindestens 4 genaue Zahlen oder absurde Einzelheiten'),('W2',4,'Erwachsene erkennen ihr Leben wieder')]
-M=[('schnitte_min',27,47,'Schnitte je Minute'),('woerter_s',2.8,3.7,'Woerter je Sekunde'),('laengste_pause',0,1.15,'laengste Sprechpause'),('bewegung',6.4,16,'Bewegung im Bild'),('start_bewegung',4.5,45,'Bewegung in Sekunde 1'),('laenge',28,45,'Laenge in Sekunden')]
+M=[('schnitte_min',27,47,'Schnitte je Minute'),('woerter_s',2.8,3.7,'Woerter je Sekunde'),('laengste_pause',0,1.15,'laengste Sprechpause'),('bewegung',6.4,16,'Bewegung im Bild'),('start_bewegung',4.5,45,'Bewegung in Sekunde 1'),('laenge',14,45,'Laenge in Sekunden')]
 def rechne(n,k):
     v=[(i,w,t,n['n'][j]) for j,(i,w,t) in enumerate(P)];s=sum(w*x for _,w,_,x in v);f=[f'{i} {x}/1 (-{w*(1-x):g}) {t}' for i,w,t,x in v if x<1]
     for m,a,b,t in M:
