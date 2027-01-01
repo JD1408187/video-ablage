@@ -180,3 +180,9 @@ Noch freie Vorlagen: Untergrund/Fenster, Pflanzentiere, Matratzen/Erbse, Mond pu
 - Deshalb 45-75 Woerter, 16-23 s, 9-11 Szenen, kurzes Ende (END 1.3). `story.py` laesst beide Laengen zu.
 - Erste Fassungen: liste, mauer, schatten, baum, mond, wetter, aufzug, ausrede. Neue Bausteine in `bau7.js` (Tod, Liste, Ziegelmauer, Schatten, Dingbaum, Mond mit Gesicht, Wolke, Sonne, Regenbogen, Hund, Auto, Hochhaus, Treppe, Aufzug, Bank, Telefon).
 - Stand 31.12. (Sehdauer/Laenge): Fussspuren 56 %, Nie gelobt 49 %, Zahl 46 %, Tuer 27 %. Meiste Aufrufe: "Ein Wort pro Tag" 5184 bei nur 29 % Sehdauer. Sehdauer allein erklaert die Aufrufe also nicht.
+
+## Nachtrag 1. Januar
+- `o.at('wort')` = Sekunden SEIT dem Wort, `o.zeit('wort')` = Zeitpunkt des Wortes in der Szene. Mit `t` nur `o.zeit` vergleichen.
+- `c.p` ist vom Motor belegt (eigener Name noetig), `klein()` hat keine Arme.
+- `flicken.sh key szene...` setzt einzelne neu gerenderte Szenen in ein fertiges Video ein, `g.sh key zeiten...` zeigt Standbilder.
+- Kurze Folgen fertig: Sa 2.1. liste, mauer, baum, mond / So 3.1. schatten, aufzug, wetter, ausrede.
