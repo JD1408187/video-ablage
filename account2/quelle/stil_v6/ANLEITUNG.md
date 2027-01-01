@@ -174,3 +174,9 @@ Noch freie Vorlagen: Untergrund/Fenster, Pflanzentiere, Matratzen/Erbse, Mond pu
 - Herzen (`herzen`) brauchen depthWrite:false, sonst stanzen sie Loecher in Sprechblasen.
 - Die Stimme verschluckt "an Neujahr" und "Tuer stand seiner"; so geht es: "Am ersten Januar", "Und vor der Tuer stand: seiner."
 - Beschreibung im Chat: im Kopierblock NUR die Beschreibung, nie die Uhrzeit.
+
+## KURZFORMAT AB 2.1.2027 (Ziel des Nutzers: 50 % sehen das ganze Video)
+- `score/simul.py` schaetzt aus unserer echten mittleren Sehdauer (Buffer), wie viele bis zum Ende bleiben. 40 s: typisch 14 %, unsere 6 besten 30 %. 18-20 s: typisch 32-35 %, beste 47-49 %. Das ist eine Schaetzung mit angenommenem Wegwischen von 25-45 % in den ersten 3 s, kein Messwert. Der echte Wert ("Ganzes Video angesehen") steht nur in der TikTok-App.
+- Deshalb 45-75 Woerter, 16-23 s, 9-11 Szenen, kurzes Ende (END 1.3). `story.py` laesst beide Laengen zu.
+- Erste Fassungen: liste, mauer, schatten, baum, mond, wetter, aufzug, ausrede. Neue Bausteine in `bau7.js` (Tod, Liste, Ziegelmauer, Schatten, Dingbaum, Mond mit Gesicht, Wolke, Sonne, Regenbogen, Hund, Auto, Hochhaus, Treppe, Aufzug, Bank, Telefon).
+- Stand 31.12. (Sehdauer/Laenge): Fussspuren 56 %, Nie gelobt 49 %, Zahl 46 %, Tuer 27 %. Meiste Aufrufe: "Ein Wort pro Tag" 5184 bei nur 29 % Sehdauer. Sehdauer allein erklaert die Aufrufe also nicht.
